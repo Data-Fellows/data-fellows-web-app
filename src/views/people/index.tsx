@@ -223,7 +223,9 @@ const PeoplePage = () => {
             >
               Engineers
             </h2>
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            <div
+              className={`grid gap-6 ${engineers.length > 1 ? "md:grid-cols-2 lg:grid-cols-4" : "max-w-xs"}`}
+            >
               {engineers.map((person) => (
                 <PersonCard key={person.name} person={person} />
               ))}
