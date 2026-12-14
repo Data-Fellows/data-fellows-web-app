@@ -5,6 +5,21 @@ import StudioCredibility from "@/views/home/sections/studio-credibility";
 import Link from "next/link";
 import { FiArrowUpRight, FiCalendar } from "react-icons/fi";
 
+const offers = [
+  {
+    title: "Build a first version",
+    text: "Have a clear idea and people ready to try it? We scope and build a first version of your B2B product or internal tool, then hand over working software.",
+    action: "Talk through your build",
+    href: "/book",
+  },
+  {
+    title: "Fix a manual workflow",
+    text: "Still moving data between tools or checking spreadsheets by hand? We connect the systems you already use, automate repeated steps, and build what’s missing.",
+    action: "Tell us what’s slowing you down",
+    href: "/contact",
+  },
+];
+
 const areas = [
   {
     title: "Software and product development",
@@ -29,8 +44,8 @@ const areas = [
 const StudioPage = () => (
   <LandingPageLayout>
     <PageSeo
-      title="Data Fellows Studio | Software, Data and AI"
-      description="Data Fellows Studio helps organizations plan and build software, data systems and AI tools. Book a session to talk through your project."
+      title="Data Fellows Studio | Software and Automation"
+      description="Data Fellows Studio helps founder-led B2B companies and consultancies build a first version or fix a manual workflow with software, data and automation."
       path="/studio"
     />
     <div className="space-y-20 pt-28 md:space-y-24 md:pt-32">
@@ -41,13 +56,13 @@ const StudioPage = () => (
               Data Fellows Studio
             </p>
             <h1 id="studio-hero-heading" className="max-w-4xl font-display text-3xl font-semibold tracking-tight text-foreground sm:text-5xl">
-              We build software, data systems and AI.
+              We build software that takes manual work out of your operations.
             </h1>
             <p className="max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Data Fellows Studio works with organizations to solve practical problems with software, data and AI. Our work includes custom applications, analytics, automation and integrations.
+              We work with founder-led B2B companies and consultancies. Bring us a product you want to build or a workflow that keeps costing your team time.
             </p>
             <p className="max-w-3xl text-sm leading-6 text-muted-foreground">
-              Have a project in mind? Book a session and tell us what you&apos;re working through. We can discuss the right approach, scope, cost and timeline together.
+              We&apos;ll agree on what needs to work, what we&apos;ll deliver, and what it will take before we start.
             </p>
           </div>
           <div className="flex flex-col gap-3 lg:col-span-4">
@@ -60,9 +75,28 @@ const StudioPage = () => (
               <FiArrowUpRight aria-hidden="true" className="h-4 w-4" />
             </Link>
             <Link href={site.studioUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 border border-border px-5 py-3 text-sm font-semibold text-foreground transition hover:border-foreground">
-              Visit the Studio
+              Client and team sign-in
               <FiArrowUpRight aria-hidden="true" className="h-4 w-4" />
             </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="px-4 sm:px-6" aria-labelledby="studio-offers-heading">
+        <div className="mx-auto max-w-6xl space-y-6">
+          <h2 id="studio-offers-heading" className="font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+            Two ways to work with us
+          </h2>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {offers.map((offer) => (
+              <article key={offer.title} className="flex flex-col items-start gap-4 border border-border bg-muted/40 p-6 sm:p-8">
+                <h3 className="font-display text-xl font-semibold text-foreground">{offer.title}</h3>
+                <p className="text-sm leading-6 text-muted-foreground">{offer.text}</p>
+                <Link href={offer.href} className="mt-auto inline-flex items-center gap-2 pt-2 text-sm font-semibold text-primary hover:underline">
+                  {offer.action}<FiArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+                </Link>
+              </article>
+            ))}
           </div>
         </div>
       </section>
@@ -74,7 +108,7 @@ const StudioPage = () => (
           <div className="max-w-2xl space-y-3">
             <p className="font-mono text-xs font-medium uppercase tracking-wide text-muted-foreground">What we work on</p>
             <h2 id="studio-areas-heading" className="font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-              What we can help you build.
+              Examples of related work
             </h2>
             <p className="text-sm leading-6 text-muted-foreground">
               From a first conversation to a working system, we bring the right technical skills to each project. Here are examples of related work.
