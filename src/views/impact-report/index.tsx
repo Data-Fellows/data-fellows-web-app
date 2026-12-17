@@ -23,8 +23,8 @@ const ImpactReportPage = () => {
 
       <div className="pt-28 md:pt-32">
         <section className="px-4 sm:px-6">
-          <div className="mx-auto max-w-4xl overflow-hidden border border-border bg-background">
-            <div className="relative aspect-[1200/630] w-full">
+          <div className="mx-auto max-w-6xl overflow-hidden df-report">
+            <div className="relative min-h-60 w-full">
               <Image
                 src={OG_IMAGE_PATH}
                 alt="Data Fellows team at a community event"
@@ -33,15 +33,16 @@ const ImpactReportPage = () => {
                 className="object-cover"
               />
             </div>
-            <div className="space-y-6 px-6 py-10 text-center sm:px-12">
+            <div className="space-y-6 px-6 py-10 sm:px-12">
               <span className="font-mono text-xs font-medium uppercase tracking-wide text-muted-foreground">
                 Four-year anniversary
               </span>
               <h1 className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-                Data Fellows is 4! Read our Impact Report.
+                Four years of Data Fellows.
               </h1>
               <p className="mx-auto max-w-2xl text-base leading-relaxed text-muted-foreground">
-                {PAGE_DESCRIPTION}
+                Read about four years of community programs, scholarships and
+                projects across 33+ countries.
               </p>
               <Link
                 href={PDF_PATH}

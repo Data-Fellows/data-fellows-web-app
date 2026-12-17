@@ -118,70 +118,72 @@ const CommunityPage = () => {
         description="Join Data Fellows, a global community of professionals, learners and builders who develop skills, collaborate and explore technology together."
         path="/community"
       />
-      <div className="space-y-20 pt-28 md:space-y-24 md:pt-32">
-        <section className="px-4 sm:px-6" aria-labelledby="community-hero-heading">
-          <div className="mx-auto max-w-6xl overflow-hidden border border-border bg-muted/40">
-            <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
-              <div className="space-y-6 px-6 py-12 lg:col-span-6 lg:px-10">
-                <span className="font-mono text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                  The Data Fellows Community
-                </span>
-                <h1
-                  className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl"
-                >
-                  Find people to learn, build and grow with.
-                </h1>
-                <p className="text-base leading-relaxed text-muted-foreground">
-                  Data Fellows welcomes aspiring and experienced professionals across data, AI, software, research and product development. Members share knowledge, learn together and explore ways to contribute.
-                </p>
-                <Link
-                  href={site.communityUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 border border-foreground bg-foreground px-6 py-3 text-sm font-semibold text-background transition hover:bg-foreground/90"
-                >
-                  <FiUsers className="h-4 w-4" />
-                  Join the Community
-                </Link>
-              </div>
-              <div className="relative h-full w-full lg:col-span-6">
-                <div className="relative h-full min-h-[320px]">
-                  <Image
-                    src="/images/team.jpg"
-                    alt="Data Fellows members at an event"
-                    fill
-                    className="object-cover grayscale"
-                    priority
-                  />
-                  <div className="absolute bottom-4 left-4 border border-border bg-background/90 px-4 py-3 font-mono text-xs text-muted-foreground backdrop-blur">
-                    1,600+ members across 33+ countries.
-                  </div>
-                </div>
-              </div>
+      <div className="space-y-20 md:space-y-24 pt-[85px]">
+        <section
+          className="df-feature df-ink"
+          aria-labelledby="community-hero-heading"
+        >
+          <div className="df-frame">
+            <div>
+              <span className="df-label">Data Fellows community</span>
+              <h1 id="community-hero-heading">
+                Learn with <em>your peers.</em>
+              </h1>
+              <p>
+                Bring a question to Sunday Catchup, find a study partner or
+                share a project. You can join at any stage of your career in
+                software, data or AI.
+              </p>
+              <a
+                href={site.communityUrl}
+                className="df-button"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <FiUsers />
+                Join the community
+              </a>
+              <Link href="/activities" className="df-link">
+                Browse programs →
+              </Link>
             </div>
+            <figure>
+              <Image
+                src="/images/community/report-group.jpg"
+                alt="Community gathering pictured in the Data Fellows impact report"
+                width={2048}
+                height={1536}
+                priority
+              />
+              <figcaption>Data Fellows · 2026 Impact Report</figcaption>
+            </figure>
           </div>
         </section>
 
-        <section className="px-4 sm:px-6" aria-labelledby="community-programs-heading">
+        <section
+          className="px-4 sm:px-6"
+          aria-labelledby="community-programs-heading"
+        >
           <div className="mx-auto max-w-6xl space-y-10">
-            <div className="text-center">
+            <div className="text-left">
               <h2
                 id="community-programs-heading"
                 className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl"
               >
                 Ways to take part.
               </h2>
-              <p className="mx-auto mt-3 max-w-2xl text-base text-muted-foreground">
-                Activities change over time. The current listings explain what is open, ongoing or concluded and how to participate.
+              <p className="mt-3 max-w-2xl text-base text-muted-foreground">
+                Activities change over time. The current listings explain what
+                is open, ongoing or concluded and how to participate.
               </p>
             </div>
             <div className="grid gap-6 md:grid-cols-2">
               {programs.map(({ title, description, icon: Icon }) => (
                 <div
                   key={title}
-                  className="flex h-full flex-col gap-4 border border-border bg-background px-6 py-6"
+                  className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-2 border-t border-border py-6"
                 >
-                  <span className="flex h-12 w-12 items-center justify-center border border-foreground/20 text-foreground">
+                  <span className="row-span-2 text-brand-blue-label pt-1">
                     <Icon className="h-5 w-5" />
                   </span>
                   <h3 className="font-display text-lg font-semibold text-foreground">
@@ -194,14 +196,21 @@ const CommunityPage = () => {
           </div>
         </section>
 
-        <section className="px-4 sm:px-6" aria-labelledby="community-activities-heading">
+        <section
+          className="px-4 sm:px-6"
+          aria-labelledby="community-activities-heading"
+        >
           <div className="mx-auto flex max-w-6xl flex-col gap-6 border border-border bg-navy-deep px-6 py-10 text-navy-deep-foreground sm:flex-row sm:items-center sm:justify-between lg:px-10">
             <div className="max-w-2xl space-y-2">
-              <h2 id="community-activities-heading" className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+              <h2
+                id="community-activities-heading"
+                className="font-display text-2xl font-semibold tracking-tight sm:text-3xl"
+              >
                 See what is happening now.
               </h2>
               <p className="text-sm leading-6 text-navy-deep-foreground/75">
-                Program pages show current status and participation details, including recurring learning and community activities.
+                Program pages show current status and participation details,
+                including recurring learning and community activities.
               </p>
             </div>
             <Link
@@ -213,17 +222,22 @@ const CommunityPage = () => {
           </div>
         </section>
 
-        <section className="px-4 sm:px-6" aria-labelledby="community-leads-heading">
+        <section
+          className="px-4 sm:px-6"
+          aria-labelledby="community-leads-heading"
+        >
           <div className="mx-auto max-w-6xl space-y-10">
-            <div className="text-center">
+            <div className="text-left">
               <h2
                 id="community-leads-heading"
                 className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl"
               >
                 Community contributors.
               </h2>
-              <p className="mx-auto mt-3 max-w-2xl text-base text-muted-foreground">
-                Members have helped host conversations, support learning and contribute across Data Fellows activities over the years. These roles describe community contributions, not employment.
+              <p className="mt-3 max-w-2xl text-base text-muted-foreground">
+                Members have helped host conversations, support learning and
+                contribute across Data Fellows activities over the years. These
+                roles describe community contributions, not employment.
               </p>
             </div>
             <div className="space-y-10">

@@ -1,5 +1,5 @@
 import AffiliationMarks from "@/components/custom/affiliation-marks";
-import Highlight from "@/components/custom/highlight";
+
 import PageSeo from "@/components/seo/page-seo";
 import type { AffiliationKey } from "@/constants/affiliations";
 import { portfolioProjects } from "@/constants/portfolio";
@@ -59,7 +59,9 @@ const PersonCard = ({ person }: { person: Person }) => {
   const bioParagraphs = bio.split("\n\n");
   const selectedWork = (projects ?? [])
     .map((slug) => portfolioProjects.find((project) => project.slug === slug))
-    .filter((project): project is NonNullable<typeof project> => Boolean(project));
+    .filter((project): project is NonNullable<typeof project> =>
+      Boolean(project),
+    );
 
   return (
     <div
@@ -174,32 +176,34 @@ const PeoplePage = () => {
         description="Meet Data Fellows core contributors, community operations, technical contributors and strategic advisors."
         path="/people"
       />
-      <div className="space-y-20 pt-28 md:space-y-24 md:pt-32">
-        <section className="px-4 sm:px-6" aria-labelledby="people-hero-heading">
-          <div className="mx-auto max-w-6xl border border-border bg-muted/40 px-6 py-12 text-center lg:px-12">
-            <span className="font-mono text-xs font-medium uppercase tracking-wide text-muted-foreground">
-              People
-            </span>
-            <h1
-              id="people-hero-heading"
-              className="mx-auto mt-4 max-w-3xl font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl"
-            >
-              Meet <Highlight>the people</Highlight> behind the work.
-            </h1>
-            <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
-              This page introduces people who have contributed to Data Fellows across its history. Their roles and project affiliations are shown in context; the wider community is not an employee or on-demand technical workforce.
-            </p>
-            <Link
-              href="/community"
-              className="mx-auto mt-6 inline-flex items-center gap-2 border border-foreground bg-foreground px-6 py-3 text-sm font-semibold text-background transition hover:bg-foreground/90"
-            >
-              Explore the community
-              <FiArrowUpRight className="h-4 w-4" />
-            </Link>
+      <div className="space-y-20 md:space-y-24 pt-[85px]">
+        <section
+          className="df-lead df-sky"
+          aria-labelledby="people-hero-heading"
+        >
+          <div className="df-frame">
+            <div>
+              <span className="df-label">People</span>
+              <h1 id="people-hero-heading">
+                Behind <em>the work.</em>
+              </h1>
+            </div>
+            <div>
+              <p>
+                Meet the founders, technical contributors, community leads and
+                advisors. Open a profile for their role and contributions.
+              </p>
+              <Link className="df-link" href="/community">
+                Explore the community <FiArrowUpRight />
+              </Link>
+            </div>
           </div>
         </section>
 
-        <section className="px-4 sm:px-6" aria-labelledby="people-founding-heading">
+        <section
+          className="px-4 sm:px-6"
+          aria-labelledby="people-founding-heading"
+        >
           <div className="mx-auto max-w-6xl space-y-6">
             <h2
               id="people-founding-heading"
@@ -215,7 +219,10 @@ const PeoplePage = () => {
           </div>
         </section>
 
-        <section className="px-4 sm:px-6" aria-labelledby="people-engineers-heading">
+        <section
+          className="px-4 sm:px-6"
+          aria-labelledby="people-engineers-heading"
+        >
           <div className="mx-auto max-w-6xl space-y-6">
             <h2
               id="people-engineers-heading"
@@ -233,7 +240,10 @@ const PeoplePage = () => {
           </div>
         </section>
 
-        <section className="px-4 sm:px-6" aria-labelledby="people-community-heading">
+        <section
+          className="px-4 sm:px-6"
+          aria-labelledby="people-community-heading"
+        >
           <div className="mx-auto max-w-6xl grid gap-10 lg:grid-cols-2">
             <div className="space-y-6">
               <h2

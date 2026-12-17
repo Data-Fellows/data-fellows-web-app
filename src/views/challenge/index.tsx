@@ -18,8 +18,7 @@ type ChallengePageProps = {
 };
 
 const isChallengeTabId = (value: unknown): value is ChallengeTabId =>
-  typeof value === "string" &&
-  challengeTabs.some((tab) => tab.id === value);
+  typeof value === "string" && challengeTabs.some((tab) => tab.id === value);
 
 const ChallengePage = ({ challenge }: ChallengePageProps) => {
   const router = useRouter();
@@ -31,7 +30,7 @@ const ChallengePage = ({ challenge }: ChallengePageProps) => {
     router.push(
       { pathname: router.pathname, query: { ...router.query, tab } },
       undefined,
-      { shallow: true }
+      { shallow: true },
     );
   };
 
@@ -69,14 +68,14 @@ const ChallengePage = ({ challenge }: ChallengePageProps) => {
         }
         path={`/activities/challenges/${challenge.slug}`}
       />
-      <div className="space-y-10 pt-28 md:pt-32">
+      <div className="space-y-10 pt-[85px]">
         <section className="px-4 sm:px-6">
-          <div className="mx-auto max-w-5xl space-y-6 border border-border bg-muted/40 px-6 py-12 lg:px-12">
+          <div className="mx-auto max-w-5xl space-y-6 df-sky px-6 py-12 lg:px-12">
             <div className="space-y-4 text-center">
               <span className="font-mono text-xs font-medium uppercase tracking-wide text-muted-foreground">
                 Challenge
               </span>
-              <h1 className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+              <h1 className="font-display text-4xl font-bold tracking-tight text-[#102738] sm:text-6xl">
                 {challenge.title}
               </h1>
               {challenge.subtitle ? (
@@ -150,7 +149,7 @@ export const getServerSideProps: GetServerSideProps<
   const { data } = await supabase
     .from("challenges")
     .select(
-      "id, slug, title, subtitle, description, start_date, end_date, daily_commitment, member_target, status, cta_join_label, cta_join_href, partner_name, image_url, created_at, updated_at, challenge_days(id, challenge_id, day_number, title, lesson_url, resources_url, summary)"
+      "id, slug, title, subtitle, description, start_date, end_date, daily_commitment, member_target, status, cta_join_label, cta_join_href, partner_name, image_url, created_at, updated_at, challenge_days(id, challenge_id, day_number, title, lesson_url, resources_url, summary)",
     )
     .eq("slug", slug)
     .eq("status", "published")
@@ -161,7 +160,7 @@ export const getServerSideProps: GetServerSideProps<
   }
 
   const challenge_days = [...(data.challenge_days ?? [])].sort(
-    (a, b) => a.day_number - b.day_number
+    (a, b) => a.day_number - b.day_number,
   );
 
   return { props: { challenge: { ...data, challenge_days } } };

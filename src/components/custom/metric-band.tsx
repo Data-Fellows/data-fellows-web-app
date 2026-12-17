@@ -1,35 +1,27 @@
-import AnimatedCounter from "@/components/custom/animated-counter";
-import Reveal from "@/components/custom/reveal";
-
-type Metric = {
-  value: number;
-  suffix: string;
-  label: string;
-};
-
-type MetricBandProps = {
+type Metric = { value: number; suffix: string; label: string };
+export default function MetricBand({
+  metrics,
+  className = "",
+}: {
   metrics: readonly Metric[];
   className?: string;
-};
-
-// The primary proof-point row -- large animated numbers on a dark card,
-// reused on the homepage impact section and the dedicated /impact page so
-// the same four headline stats never have to be retyped or restyled twice.
-const MetricBand = ({ metrics, className = "" }: MetricBandProps) => (
-  <div className={`grid gap-4 sm:grid-cols-2 lg:grid-cols-4 ${className}`}>
-    {metrics.map((metric, index) => (
-      <Reveal key={metric.label} delay={index * 0.05}>
-        <div className="h-full border border-border bg-navy-deep px-6 py-7 text-navy-deep-foreground">
-          <div className="font-display text-4xl font-semibold tracking-tight text-brand-blue">
-            <AnimatedCounter value={metric.value} suffix={metric.suffix} />
-          </div>
-          <p className="mt-3 font-mono text-xs uppercase tracking-wide text-navy-deep-foreground/70">
-            {metric.label}
-          </p>
+}) {
+  return (
+    <dl
+      className={`grid grid-cols-2 lg:grid-cols-4 bg-navy-deep text-navy-deep-foreground ${className}`}
+    >
+      {metrics.map((metric) => (
+        <div
+          key={metric.label}
+          className="flex flex-col-reverse justify-end p-5 sm:p-8 border-r border-white/20"
+        >
+          <dt className="mt-3 text-sm leading-relaxed">{metric.label}</dt>
+          <dd className="font-display text-brand-blue font-bold tracking-tight text-3xl sm:text-5xl">
+            {metric.value.toLocaleString("en-US")}
+            {metric.suffix}
+          </dd>
         </div>
-      </Reveal>
-    ))}
-  </div>
-);
-
-export default MetricBand;
+      ))}
+    </dl>
+  );
+}

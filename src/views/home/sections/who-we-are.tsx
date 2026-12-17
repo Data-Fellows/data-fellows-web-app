@@ -1,8 +1,4 @@
-import { formatCompactStat, impactStats } from "@/constants/site";
-import Image from "next/image";
 import Link from "next/link";
-import { FiArrowRight } from "react-icons/fi";
-
 const quotes = [
   {
     quote:
@@ -18,138 +14,32 @@ const quotes = [
   },
 ];
 
-// Numbers are derived from impactStats (the canonical source) so they
-// can't drift from the fuller stat band shown later on the page.
-const stats = [
-  { value: formatCompactStat(impactStats[0]), label: "Members" },
-  { value: formatCompactStat(impactStats[1]), label: "Countries" },
-];
-
-const statAccentClasses = [
-  { card: "border-border bg-background", value: "text-foreground" },
-  { card: "border-border bg-background", value: "text-foreground" },
-  { card: "border-border bg-background", value: "text-foreground" },
-];
-
-const WhoWeAre = () => {
+export default function WhoWeAre() {
   return (
-    <section
-      id="who-we-are"
-      className="px-4 sm:px-6"
-      aria-labelledby="who-we-are-heading"
-    >
-      <div className="mx-auto max-w-6xl space-y-10 lg:space-y-16">
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
-          <div className="space-y-6 lg:col-span-6">
-            <span className="font-mono text-xs font-medium uppercase tracking-wide text-muted-foreground">
-            Our story
-            </span>
-            <h2
-              id="who-we-are-heading"
-              className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl"
-            >
-              A community of learners, now building technology together.
-            </h2>
-            <p className="text-base leading-relaxed text-muted-foreground">
-              Data Fellows began in August 2022 as a community of people learning data together. It has grown into a global network of 1,600+ professionals across 33+ countries.
-            </p>
-            <p className="text-base leading-relaxed text-muted-foreground">
-              Along the way, members have learned together, supported one another&apos;s professional growth, collaborated on technical work and explored products and new ideas. Today, Data Fellows continues to put community at the centre while building across data, AI and software.
-            </p>
-            <div className="space-y-4">
-              {quotes.map((item) => (
-                <blockquote
-                  key={item.quote}
-                  className="border border-border bg-card px-5 py-4 text-sm text-card-foreground"
-                >
-                  <p className="font-semibold">"{item.quote}"</p>
-                  <span className="mt-2 block font-mono text-xs uppercase tracking-wide text-muted-foreground">
-                    {item.name}
-                  </span>
-                </blockquote>
-              ))}
-            </div>
-          </div>
-
-          <div className="lg:col-span-6">
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="group relative h-72 overflow-hidden border border-border bg-background sm:h-64">
-                <Image
-                  src="/images/community/osaretin-ebuehi.jpg"
-                  alt="Osaretin Ebuehi sharing a build update"
-                  fill
-                  sizes="(max-width: 768px) 50vw, 300px"
-                  className="object-cover object-top grayscale transition duration-500 group-hover:scale-105"
-                  priority
-                />
-              </div>
-              <div className="group relative h-72 overflow-hidden border border-border bg-background sm:mt-10 sm:h-64">
-                <Image
-                  src="/images/community/BISMA.jpg"
-                  alt="Bisma Aji Manggala-Process Engineer"
-                  fill
-                  sizes="(max-width: 768px) 50vw, 300px"
-                  className="object-cover object-top grayscale transition duration-500 group-hover:scale-105"
-                  style={{ objectPosition: "center 25%" }}
-                />
-              </div>
-              <div className="group relative h-72 overflow-hidden border border-border bg-background sm:-mt-10 sm:h-64">
-                <Image
-                  src="/images/community/Yumna-BigDatafacilitator.jpg"
-                  alt="Yumna Gamal collaborating with Fellows"
-                  fill
-                  sizes="(max-width: 768px) 50vw, 300px"
-                  className="object-cover object-top grayscale transition duration-500 group-hover:scale-105"
-                  style={{ objectPosition: "center 25%" }}
-                />
-              </div>
-              <div className="group relative h-72 overflow-hidden border border-border bg-background sm:h-64">
-                <Image
-                  src="/images/community/chiamaka-aniagor.jpg"
-                  alt="Chiamaka Aniagor during a Fellows showcase"
-                  fill
-                  sizes="(max-width: 768px) 50vw, 300px"
-                  className="object-cover object-top grayscale transition duration-500 group-hover:scale-105"
-                />
-              </div>
-            </div>
-          </div>
+    <section id="who-we-are" className="df-sky py-14">
+      <div className="df-frame">
+        <h2 id="who-we-are-heading" className="mb-9">
+          In their own words
+        </h2>
+        <div className="grid gap-10 md:grid-cols-2">
+          {quotes.map(({ quote, name }) => (
+            <figure key={name} className="border-t border-[#b8cbd9] pt-6">
+              <blockquote className="font-display text-xl sm:text-2xl tracking-tight">
+                “{quote}”
+              </blockquote>
+              <figcaption className="mt-4 text-sm">{name}</figcaption>
+            </figure>
+          ))}
         </div>
-
-        <div className="grid gap-px border border-border bg-border sm:grid-cols-2">
-          {stats.map((stat, index) => {
-            const accent = statAccentClasses[index % statAccentClasses.length];
-            return (
-              <div
-                key={stat.label}
-                className={`border px-5 py-6 text-center ${accent.card}`}
-              >
-                <p className={`font-display text-4xl font-semibold ${accent.value}`}>
-                  {stat.value}
-                </p>
-                <p className="font-mono text-xs uppercase tracking-wide text-muted-foreground/90">
-                  {stat.label}
-                </p>
-              </div>
-            );
-          })}
-        </div>
-
-        <div className="text-center">
-          <Link
-            href="/documents/data-fellows-impact-report-2026.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-foreground hover:underline"
-          >
-            Read our four-year Impact Report
-            <FiArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
+        <Link
+          className="df-link"
+          href="/documents/data-fellows-impact-report-2026.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Read the impact report ↗
+        </Link>
       </div>
     </section>
   );
-};
-
-export default WhoWeAre;
-
+}

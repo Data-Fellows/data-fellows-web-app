@@ -35,21 +35,23 @@ const ContactPage = () => {
         description="Contact Data Fellows about the community, learning activities, technology projects, media or collaboration."
         path="/contact"
       />
-      <div className="space-y-20 pt-28 md:space-y-24 md:pt-32">
-        <section className="px-4" aria-labelledby="contact-hero-heading">
-          <div className="mx-auto max-w-6xl border border-border bg-muted/40 px-6 py-12 lg:px-12">
-            <div className="space-y-4 text-center">
-              <span className="font-mono text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                Contact
-              </span>
-              <h1
-                id="contact-hero-heading"
-                className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl"
-              >
-                Get in touch with Data Fellows
+      <div className="space-y-20 md:space-y-24 pt-[85px]">
+        <section
+          className="df-lead df-ink"
+          aria-labelledby="contact-hero-heading"
+        >
+          <div className="df-frame">
+            <div>
+              <span className="df-label">Contact</span>
+              <h1 id="contact-hero-heading">
+                Tell us <em>what’s next.</em>
               </h1>
-              <p className="mx-auto max-w-2xl text-base leading-relaxed text-muted-foreground">
-                Contact us about community participation, current programs, technical projects, media or potential collaboration.
+            </div>
+            <div>
+              <p>
+                For a Studio project, tell us what you want to build or where
+                work slows down. You can also reach us about programs,
+                partnerships and media.
               </p>
             </div>
           </div>
@@ -65,35 +67,40 @@ const ContactPage = () => {
                 Reach the team
               </h2>
               <p className="text-sm text-muted-foreground">
-                For community, event, partnership and other questions, use the form or choose a direct contact channel.
+                For community, event, partnership and other questions, use the
+                form or choose a direct contact channel.
               </p>
               <div className="space-y-4">
-                {contactChannels.map(({ title, detail, icon: Icon, href, external }) => (
-                  <Link
-                    key={title}
-                    href={href}
-                    target={external ? "_blank" : undefined}
-                    rel={external ? "noopener noreferrer" : undefined}
-                    className="flex items-center gap-4 border border-border bg-muted/40 px-5 py-4 text-sm text-muted-foreground transition hover:border-foreground/40"
-                  >
-                    <span className="flex h-10 w-10 items-center justify-center border border-foreground/20 text-foreground">
-                      <Icon className="h-5 w-5" />
-                    </span>
-                    <div>
-                      <p className="text-sm font-semibold text-foreground">
-                        {title}
-                      </p>
-                      <p>{detail}</p>
-                    </div>
-                  </Link>
-                ))}
+                {contactChannels.map(
+                  ({ title, detail, icon: Icon, href, external }) => (
+                    <Link
+                      key={title}
+                      href={href}
+                      target={external ? "_blank" : undefined}
+                      rel={external ? "noopener noreferrer" : undefined}
+                      className="flex items-center gap-4 border border-border bg-muted/40 px-5 py-4 text-sm text-muted-foreground transition hover:border-foreground/40"
+                    >
+                      <span className="flex h-10 w-10 items-center justify-center border border-foreground/20 text-foreground">
+                        <Icon className="h-5 w-5" />
+                      </span>
+                      <div>
+                        <p className="text-sm font-semibold text-foreground">
+                          {title}
+                        </p>
+                        <p>{detail}</p>
+                      </div>
+                    </Link>
+                  ),
+                )}
               </div>
               <div className="space-y-3 border-t border-border pt-6">
                 <p className="font-mono text-xs font-semibold uppercase tracking-wide text-foreground">
                   Helpful context to include
                 </p>
                 <p className="text-sm leading-6 text-muted-foreground">
-                  Let us know whether you are asking about joining, a learning activity, a project, media or a possible partnership. We will route your message through the existing contact process.
+                  Let us know whether you are asking about joining, a learning
+                  activity, a project, media or a possible partnership. We will
+                  route your message through the existing contact process.
                 </p>
               </div>
             </div>
@@ -108,10 +115,15 @@ const ContactPage = () => {
                 fallbackEmail={site.enquiryEmail}
               />
               <p className="text-xs leading-5 text-muted-foreground">
-                The form is provided by HubSpot. Information you submit is shared with HubSpot and Data Fellows so we can respond. See our{" "}
-                <Link href="/privacy" className="font-medium text-foreground underline underline-offset-4">
+                The form is provided by HubSpot. Information you submit is
+                shared with HubSpot and Data Fellows so we can respond. See our{" "}
+                <Link
+                  href="/privacy"
+                  className="font-medium text-foreground underline underline-offset-4"
+                >
                   Privacy Notice
-                </Link>.
+                </Link>
+                .
               </p>
             </div>
           </div>

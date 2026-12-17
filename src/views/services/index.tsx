@@ -1,3 +1,4 @@
+import Image from "next/image";
 import PageSeo from "@/components/seo/page-seo";
 import LandingPageLayout from "@/layouts/landing-page";
 import Link from "next/link";
@@ -49,25 +50,37 @@ const TechnologyPage = () => (
       description="Explore the software, data engineering, AI and research work documented by Data Fellows and its community."
       path="/services"
     />
-    <div className="space-y-20 pt-28 md:space-y-24 md:pt-32">
-      <section className="px-4 sm:px-6" aria-labelledby="technology-heading">
-        <div className="mx-auto max-w-6xl border border-border bg-muted/40 px-6 py-12 lg:px-12 lg:py-16">
-          <p className="font-mono text-xs font-medium uppercase tracking-wide text-muted-foreground">
-            Technology development
-          </p>
-          <h1
-            id="technology-heading"
-            className="mt-4 max-w-3xl font-display text-3xl font-semibold tracking-tight text-foreground sm:text-5xl"
-          >
-            Software, data and AI work.
-          </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            See work from Data Fellows, community collaborations and individual contributors across data, AI and software. Each project page explains who made it and where it stands.
-          </p>
+    <div className="space-y-20 md:space-y-24 pt-[85px]">
+      <section className="df-feature df-sky">
+        <div className="df-frame">
+          <div>
+            <span className="df-label">Technology</span>
+            <h1 id="technology-heading">
+              From data to <em>working software.</em>
+            </h1>
+            <p>
+              Explore the tools, integrations and research behind our projects.
+              For paid work, talk to Data Fellows Studio.
+            </p>
+            <Link className="df-button" href="/studio">
+              Visit Studio <FiArrowUpRight />
+            </Link>
+          </div>
+          {/* Illustration from Unsplash, photo-1581291518633-83b4ebd1d83e */}
+          <Image
+            src="/images/studio-wireframes.jpg"
+            alt="Sketching a mobile app on paper"
+            width={1200}
+            height={800}
+            priority
+          />
         </div>
       </section>
 
-      <section className="px-4 sm:px-6" aria-labelledby="technology-areas-heading">
+      <section
+        className="px-4 sm:px-6"
+        aria-labelledby="technology-areas-heading"
+      >
         <div className="mx-auto max-w-6xl space-y-10">
           <div className="max-w-2xl space-y-3">
             <h2
@@ -77,7 +90,9 @@ const TechnologyPage = () => (
               Areas of work
             </h2>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Some projects are complete, some are ongoing and some are historical or independent work. Check each project page for its status and contributors.
+              Some projects are complete, some are ongoing and some are
+              historical or independent work. Check each project page for its
+              status and contributors.
             </p>
           </div>
           <div className="divide-y divide-border border-y border-border">
@@ -102,7 +117,10 @@ const TechnologyPage = () => (
                         className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
                       >
                         {example.name}
-                        <FiArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                        <FiArrowUpRight
+                          aria-hidden="true"
+                          className="h-4 w-4"
+                        />
                       </Link>
                     </li>
                   ))}
@@ -113,16 +131,26 @@ const TechnologyPage = () => (
         </div>
       </section>
 
-      <section className="px-4 sm:px-6" aria-labelledby="technology-context-heading">
+      <section
+        className="px-4 sm:px-6"
+        aria-labelledby="technology-context-heading"
+      >
         <div className="mx-auto grid max-w-6xl gap-8 border border-border bg-background px-6 py-8 md:grid-cols-2 lg:px-10">
           <div className="space-y-3">
-            <h2 id="technology-context-heading" className="font-display text-xl font-semibold text-foreground">
+            <h2
+              id="technology-context-heading"
+              className="font-display text-xl font-semibold text-foreground"
+            >
               Project history
             </h2>
             <p className="text-sm leading-6 text-muted-foreground">
-              Project pages show who did the work and what happened. Inscend and BizPilot AI are included as past product explorations.
+              Project pages show who did the work and what happened. BizPilot AI
+              was a past product exploration.
             </p>
-            <Link href="/work" className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
+            <Link
+              href="/work"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
+            >
               Browse all projects
               <FiArrowUpRight aria-hidden="true" className="h-4 w-4" />
             </Link>
@@ -132,16 +160,26 @@ const TechnologyPage = () => (
               Work with Data Fellows
             </h2>
             <p className="text-sm leading-6 text-muted-foreground">
-              Have a project to discuss? Visit the Studio to learn about our work and book a session.
+              Have a project to discuss? Visit the Studio to learn about our
+              work and book a session.
             </p>
             <div className="flex flex-wrap gap-3">
-              <Link href="/community" className="inline-flex items-center gap-2 border border-foreground px-5 py-2.5 text-sm font-semibold text-foreground hover:bg-foreground hover:text-background">
+              <Link
+                href="/community"
+                className="inline-flex items-center gap-2 border border-foreground px-5 py-2.5 text-sm font-semibold text-foreground hover:bg-foreground hover:text-background"
+              >
                 Explore the community
               </Link>
-              <Link href="/partners" className="inline-flex items-center gap-2 border border-border px-5 py-2.5 text-sm font-semibold text-foreground hover:border-foreground">
+              <Link
+                href="/partners"
+                className="inline-flex items-center gap-2 border border-border px-5 py-2.5 text-sm font-semibold text-foreground hover:border-foreground"
+              >
                 Collaboration opportunities
               </Link>
-              <Link href="/studio" className="inline-flex items-center gap-2 border border-border px-5 py-2.5 text-sm font-semibold text-foreground hover:border-foreground">
+              <Link
+                href="/studio"
+                className="inline-flex items-center gap-2 border border-border px-5 py-2.5 text-sm font-semibold text-foreground hover:border-foreground"
+              >
                 Data Fellows Studio
               </Link>
             </div>
