@@ -1,3 +1,4 @@
+import { publicReview } from "@/views/shared/public-review.server";
 import { SITE_URL } from "@/constants/site";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type { GetServerSideProps } from "next";
@@ -31,7 +32,9 @@ const STATIC_PATHS = [
   "/privacy",
 ];
 
-const buildSitemap = (paths: string[]) => `<?xml version="1.0" encoding="UTF-8"?>
+const buildSitemap = (
+  paths: string[],
+) => `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${paths.map((path) => `  <url>\n    <loc>${SITE_URL}${path}</loc>\n  </url>`).join("\n")}
 </urlset>
@@ -46,7 +49,10 @@ export const getServerSideProps: GetServerSideProps = async ({ req, res }) => {
   const paths = [...STATIC_PATHS];
 
   const supabase = createSupabaseServerClient({ req, res });
-  if (supabase) {
+  if (!supabase) {
+    for (const challenge of publicReview()?.challenges ?? [])
+      paths.push(`/activities/challenges/${challenge.slug}`);
+  } else {
     const { data: challenges } = await supabase
       .from("challenges")
       .select("slug")

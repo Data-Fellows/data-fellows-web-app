@@ -64,21 +64,18 @@ const PersonCard = ({ person }: { person: Person }) => {
     );
 
   return (
-    <div
-      id={slugify(name)}
-      className="flex h-full flex-col overflow-hidden border border-border bg-background scroll-mt-28"
-    >
-      <div className="relative h-72">
+    <div id={slugify(name)} className="df-person flex flex-col scroll-mt-28">
+      <div className="relative aspect-square">
         <Image
           src={image}
           alt={name}
           fill
           sizes="(max-width: 768px) 100vw, 320px"
-          className="object-cover object-top grayscale"
+          className="object-cover object-top"
           style={objectPosition ? { objectPosition } : undefined}
         />
       </div>
-      <div className="flex flex-1 flex-col gap-3 px-5 py-5">
+      <div className="flex flex-1 flex-col gap-3 py-5">
         <div className="flex items-start justify-between gap-3">
           <div>
             <p className="font-display text-base font-semibold text-foreground">
@@ -122,7 +119,7 @@ const PersonCard = ({ person }: { person: Person }) => {
           type="button"
           onClick={() => setExpanded((prev) => !prev)}
           aria-expanded={expanded}
-          className="mt-auto flex items-center gap-2 pt-2 font-mono text-xs uppercase tracking-wide text-muted-foreground hover:text-foreground"
+          className="mt-auto flex items-center gap-2 pt-3 text-sm font-semibold text-brand-blue-label cursor-pointer hover:underline"
         >
           {expanded ? "Hide" : "More about"} {name.split(" ")[0]}
         </button>
@@ -176,7 +173,7 @@ const PeoplePage = () => {
         description="Meet Data Fellows core contributors, community operations, technical contributors and strategic advisors."
         path="/people"
       />
-      <div className="space-y-20 md:space-y-24 pt-[85px]">
+      <div className="df-directory space-y-16 pt-[85px]">
         <section
           className="df-lead df-sky"
           aria-labelledby="people-hero-heading"
@@ -185,7 +182,7 @@ const PeoplePage = () => {
             <div>
               <span className="df-label">People</span>
               <h1 id="people-hero-heading">
-                Behind <em>the work.</em>
+                Meet the <em>Fellows.</em>
               </h1>
             </div>
             <div>
@@ -219,62 +216,38 @@ const PeoplePage = () => {
           </div>
         </section>
 
-        <section
-          className="px-4 sm:px-6"
-          aria-labelledby="people-engineers-heading"
-        >
-          <div className="mx-auto max-w-6xl space-y-6">
-            <h2
-              id="people-engineers-heading"
-              className="font-display text-2xl font-semibold tracking-tight text-foreground"
-            >
-              Engineers
-            </h2>
-            <div
-              className={`grid gap-6 ${engineers.length > 1 ? "md:grid-cols-2 lg:grid-cols-4" : "max-w-xs"}`}
-            >
-              {engineers.map((person) => (
-                <PersonCard key={person.name} person={person} />
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section
-          className="px-4 sm:px-6"
-          aria-labelledby="people-community-heading"
-        >
-          <div className="mx-auto max-w-6xl grid gap-10 lg:grid-cols-2">
-            <div className="space-y-6">
-              <h2
-                id="people-community-heading"
-                className="font-display text-2xl font-semibold tracking-tight text-foreground"
-              >
-                Community leadership
-              </h2>
+        <section className="df-frame grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            {
+              id: "people-engineers-heading",
+              title: "Engineers",
+              people: engineers,
+            },
+            {
+              id: "people-community-heading",
+              title: "Community leads",
+              people: communityAdmins,
+            },
+            {
+              id: "people-advisors-heading",
+              title: "Advisors",
+              people: advisors,
+            },
+          ].map(({ id, title, people }) => (
+            <div key={id} className={people.length > 1 ? "sm:col-span-2" : ""}>
+              <h2 id={id}>{title}</h2>
               <div
-                className={`grid gap-6 ${communityAdmins.length > 1 ? "sm:grid-cols-2" : "max-w-xs"}`}
+                className={
+                  people.length > 1 ? "grid gap-6 sm:grid-cols-2" : "grid gap-6"
+                }
               >
-                {communityAdmins.map((person) => (
+                {people.map((person) => (
                   <PersonCard key={person.name} person={person} />
                 ))}
               </div>
             </div>
-            <div className="space-y-6">
-              <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground">
-                Advisors
-              </h2>
-              <div
-                className={`grid gap-6 ${advisors.length > 1 ? "sm:grid-cols-2" : "max-w-xs"}`}
-              >
-                {advisors.map((person) => (
-                  <PersonCard key={person.name} person={person} />
-                ))}
-              </div>
-            </div>
-          </div>
+          ))}
         </section>
-
         <section className="px-4 sm:px-6" aria-labelledby="people-cta-heading">
           <div className="mx-auto flex max-w-6xl flex-col gap-6 border border-brand-blue bg-navy-deep px-6 py-10 text-navy-deep-foreground sm:flex-row sm:items-center sm:justify-between lg:px-12">
             <div className="max-w-xl space-y-2">

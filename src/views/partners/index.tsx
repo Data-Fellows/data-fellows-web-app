@@ -58,14 +58,14 @@ const PartnersPage = () => {
             >
               Partner network at a glance
             </h2>
-            <div className="grid gap-8 md:grid-cols-3">
+            <div className="divide-y divide-border border-y border-border">
               {partnerCategories.map(
                 ({ title, description, partners }, index) => {
                   const Icon = categoryIcons[index] ?? FiLayers;
                   return (
                     <div
                       key={title}
-                      className="flex h-full flex-col gap-5 border border-border bg-background px-6 py-6"
+                      className="grid gap-6 py-8 grid-cols-[auto_1fr] md:grid-cols-[auto_1fr_1.45fr] md:gap-10"
                     >
                       <span className="flex h-12 w-12 items-center justify-center border border-foreground/20 text-foreground">
                         <Icon className="h-5 w-5" />
@@ -78,11 +78,11 @@ const PartnersPage = () => {
                           {description}
                         </p>
                       </div>
-                      <div className="grid gap-3">
+                      <div className="col-span-full md:col-span-1 grid sm:grid-cols-2 gap-3">
                         {partners.map((partner) => (
                           <span
                             key={partner}
-                            className="border border-border bg-muted/40 px-4 py-2 text-sm font-medium text-muted-foreground"
+                            className="text-sm font-medium text-foreground"
                           >
                             {partner}
                           </span>

@@ -1,3 +1,4 @@
+import WhoWeAre from "@/views/home/sections/who-we-are";
 import MetricBand from "@/components/custom/metric-band";
 import PageSeo from "@/components/seo/page-seo";
 import { extendedStats, impactStats, site } from "@/constants/site";
@@ -10,25 +11,25 @@ const timeline = [
     year: "2022",
     title: "Data Fellows begins",
     description:
-      "A small community forms around one idea: learning data should lead to doing something real, not just watching tutorials.",
+      "Data Fellows starts as a group where people can ask questions and put new data skills to work.",
   },
   {
     year: "2023–2024",
     title: "Training partnerships take shape",
     description:
-      "Structured learning pathways open up with DataCamp, Zummit Africa and Vatebra Academy, backed by peer accountability and mentorship.",
+      "Members study with DataCamp, Zummit Africa and Vatebra Academy, with help from peers and mentors.",
   },
   {
     year: "2025",
     title: "Scholarships and pilots scale",
     description:
-      "900+ DataCamp scholarships awarded in the year, alongside a growing slate of ecosystem pilot projects.",
+      "Data Fellows awards DataCamp scholarships and begins more pilot projects with its network.",
   },
   {
     year: "2026",
     title: "Four years, measured",
     description:
-      "1,600+ members across 33+ countries, 600+ more DataCamp scholarships, the Claude 101 Challenge, and the community's first four-year Impact Report.",
+      "Members take part in the Claude 101 Challenge. Data Fellows publishes its first four-year Impact Report.",
   },
 ] as const;
 
@@ -42,7 +43,7 @@ const ImpactPage = () => {
       />
       <div className="space-y-20 md:space-y-24 pt-[85px]">
         <section
-          className="df-lead df-ink"
+          className="df-lead df-ink df-impact"
           aria-labelledby="impact-hero-heading"
         >
           <div className="df-frame">
@@ -54,9 +55,9 @@ const ImpactPage = () => {
             </div>
             <div>
               <p>
-                Since August 2022, members have studied together, earned
-                scholarships and built technical projects. Explore the numbers
-                and member feedback.
+                DataCamp scholarships gave learners access to courses and
+                certifications. Community calls and peer groups helped them keep
+                studying.
               </p>
               <a
                 className="df-button"
@@ -73,18 +74,50 @@ const ImpactPage = () => {
           </div>
         </section>
 
-        <section
-          className="px-4 sm:px-6"
-          aria-labelledby="impact-glance-heading"
-        >
+        <section className="df-frame" aria-labelledby="impact-glance-heading">
           <div className="mx-auto max-w-6xl space-y-4">
             <h2
               id="impact-glance-heading"
               className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl"
             >
-              Community reach
+              Participation and scholarship awards
             </h2>
             <MetricBand metrics={impactStats} className="mt-8" />
+            <div className="df-awards">
+              <div>
+                <span className="df-label">DataCamp scholarships</span>
+                <h3 className="font-display font-semibold">
+                  Who gained access?
+                </h3>
+                <p className="mt-3 text-muted-foreground">
+                  Each scholarship gave a member access to DataCamp’s course and
+                  certification library. The chart shows the minimum number of
+                  awards reported each year.
+                </p>
+              </div>
+              <dl aria-label="Scholarship awards by year">
+                {[
+                  { year: 2025, awards: 900 },
+                  { year: 2026, awards: 600 },
+                ].map(({ year, awards }) => (
+                  <div key={year}>
+                    <dt>{year}</dt>
+                    <dd>
+                      <span
+                        aria-hidden="true"
+                        style={{ width: (100 * awards) / 900 + "%" }}
+                      />
+                      {awards}+
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            <p className="max-w-3xl text-sm text-muted-foreground">
+              The 40+ figure combines ecosystem projects and business
+              engagements. These categories may overlap. Scholarship totals
+              count awards, not course completions.
+            </p>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {extendedStats.map((stat) => (
                 <div
@@ -103,21 +136,18 @@ const ImpactPage = () => {
           </div>
         </section>
 
-        <section
-          className="px-4 sm:px-6"
-          aria-labelledby="impact-timeline-heading"
-        >
-          <div className="mx-auto max-w-4xl space-y-10">
+        <WhoWeAre />
+        <section aria-labelledby="impact-timeline-heading">
+          <div className="df-frame df-timeline">
             <h2
               id="impact-timeline-heading"
               className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl"
             >
               How we got here.
             </h2>
-            <ol className="space-y-6 border-l border-border pl-6">
+            <ol className="divide-y divide-border">
               {timeline.map((item) => (
-                <li key={item.year} className="relative">
-                  <span className="absolute -left-[1.95rem] top-1.5 h-3 w-3 border-2 border-foreground bg-background" />
+                <li key={item.year} className="py-5 first:pt-0">
                   <p className="font-mono text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                     {item.year}
                   </p>
@@ -133,10 +163,7 @@ const ImpactPage = () => {
           </div>
         </section>
 
-        <section
-          className="px-4 sm:px-6"
-          aria-labelledby="impact-survey-heading"
-        >
+        <section className="df-frame" aria-labelledby="impact-survey-heading">
           <div className="mx-auto max-w-6xl border border-border bg-muted/40 px-6 py-12 lg:px-12">
             <h2
               id="impact-survey-heading"
@@ -151,40 +178,13 @@ const ImpactPage = () => {
               roadmap follows this feedback.
             </p>
           </div>
-        </section>
-
-        <section className="px-4 sm:px-6" aria-labelledby="impact-cta-heading">
-          <div className="mx-auto flex max-w-6xl flex-col gap-6 border border-border bg-background px-6 py-10 sm:flex-row sm:items-center sm:justify-between lg:px-12">
-            <div className="max-w-xl space-y-2">
-              <h2
-                id="impact-cta-heading"
-                className="font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl"
-              >
-                Want the full picture?
-              </h2>
-              <p className="text-sm text-muted-foreground">
-                The complete Impact Report covers the community, our programs
-                and what&apos;s ahead.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                href={site.impactReportUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 border border-foreground bg-foreground px-6 py-3 text-sm font-semibold text-background transition hover:bg-foreground/90"
-              >
-                Read the 2026 Impact Report
-                <FiDownload className="h-4 w-4" />
-              </Link>
-              <Link
-                href="/partners"
-                className="inline-flex items-center gap-2 border border-foreground px-6 py-3 text-sm font-semibold text-foreground transition hover:bg-foreground hover:text-background"
-              >
-                Partner with us
-                <FiArrowUpRight className="h-4 w-4" />
-              </Link>
-            </div>
+          <div className="flex flex-wrap gap-x-10" id="impact-cta-heading">
+            <Link href="/impact-report" className="df-link">
+              About the report →
+            </Link>
+            <Link href="/partners" className="df-link">
+              Partner with us <FiArrowUpRight />
+            </Link>
           </div>
         </section>
       </div>

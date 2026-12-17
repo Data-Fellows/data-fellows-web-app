@@ -21,11 +21,11 @@ const CaseStudyPage = ({ product }: { product: Product }) => {
         >
           <div className="mx-auto max-w-4xl space-y-6">
             <Link
-              href="/work"
+              href="/work#past-projects"
               className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wide text-muted-foreground hover:text-foreground"
             >
               <FiArrowLeft className="h-3.5 w-3.5" />
-              All projects
+              Past projects
             </Link>
 
             <div className="flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-wide text-muted-foreground">
@@ -33,7 +33,7 @@ const CaseStudyPage = ({ product }: { product: Product }) => {
                 {product.workType}
               </span>
               <span className="border border-brand-blue-label px-2 py-1 text-brand-blue-label">
-                Status: {product.stage}
+                Past project · Concluded
               </span>
               {product.capabilities.map((capability) => (
                 <span
@@ -176,40 +176,27 @@ const CaseStudyPage = ({ product }: { product: Product }) => {
           </section>
         ) : null}
 
-        <section className="px-4 sm:px-6" aria-labelledby="case-study-cta">
-          <div className="mx-auto flex max-w-4xl flex-col gap-6 border border-foreground bg-background px-6 py-10 sm:flex-row sm:items-center sm:justify-between">
-            <div className="max-w-xl space-y-2">
-              <h2
-                id="case-study-cta"
-                className="font-display text-2xl font-semibold tracking-tight text-foreground"
-              >
-                Have a similar problem?
-              </h2>
-              <p className="text-sm text-muted-foreground">
-                Talk to us about something in this space, or see where{" "}
-                {product.name} actually lives today.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 border border-foreground bg-foreground px-5 py-2.5 text-sm font-semibold text-background transition hover:bg-foreground/90"
-              >
-                Discuss a Project
-                <FiArrowUpRight className="h-4 w-4" />
+        <div className="px-5 sm:px-6" id="case-study-cta">
+          <div className="mx-auto max-w-4xl flex flex-wrap items-center gap-x-10 border-t border-border">
+            <a
+              className="df-link"
+              href={product.ctaHref}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Original Product Hunt listing{" "}
+              <FiArrowUpRight aria-hidden="true" />
+            </a>
+            {product.key === "inscend" && (
+              <Link className="df-link" href="/work/inscend-source-agent">
+                Related prototype · Source Agent →
               </Link>
-              <Link
-                href={product.ctaHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 border border-border px-5 py-2.5 text-sm font-semibold text-foreground transition hover:border-foreground/40"
-              >
-                {product.ctaLabel}
-                <FiArrowUpRight className="h-4 w-4" />
-              </Link>
-            </div>
+            )}
+            <Link className="df-link" href="/contact">
+              Contact Data Fellows →
+            </Link>
           </div>
-        </section>
+        </div>
       </div>
     </LandingPageLayout>
   );

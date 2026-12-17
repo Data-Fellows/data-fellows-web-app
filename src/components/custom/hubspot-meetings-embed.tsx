@@ -53,7 +53,7 @@ export const HubSpotMeetingsEmbed = ({
     <div className="space-y-4">
       <div
         ref={containerRef}
-        className="min-h-[760px] w-full"
+        className="has-[iframe]:min-h-[760px] w-full"
         aria-live="polite"
       />
       {showFallback ? (

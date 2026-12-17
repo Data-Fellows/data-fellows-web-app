@@ -3,14 +3,19 @@ import { site } from "@/constants/site";
 import CommunityPulse from "@/components/custom/community-pulse";
 import SessionRegisterModal from "@/components/custom/session-register-modal";
 import PageSeo from "@/components/seo/page-seo";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
 import LandingPageLayout from "@/layouts/landing-page";
 import type { Challenge } from "@/types/challenge";
 import type { Session } from "@/types/session";
-import type { GetServerSideProps } from "next";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { FiArrowUpRight, FiCalendar, FiUsers } from "react-icons/fi";
+import {
+  FiArrowUpRight,
+  FiCalendar,
+  FiUsers,
+  FiBookOpen,
+  FiBriefcase,
+  FiMessageCircle,
+} from "react-icons/fi";
 
 // Some activity descriptions run several paragraphs (pasted straight from a
 // doc) and were blowing up card height on the grid. Clamp to 3 lines and let
@@ -75,16 +80,12 @@ const statusStyles: Record<ActivityStatus, string> = {
   Closed: "border-border bg-muted text-muted-foreground",
 };
 
-type FilterType = "All" | "Challenge" | "Event";
+type FilterType = "All" | "Challenge" | "Event" | "Recurring";
 type FilterTime = "All" | "Ongoing" | "Past";
 
 type ActivityCard = {
   key: string;
   type: string;
-  // Buckets every card's `type` into just the two groups the filter offers
-  // -- "Recurring" activities (Sunday Catchup, DataCamp Learning, etc.)
-  // read as events for filtering purposes even though their badge still
-  // says "Recurring".
   filterType: Exclude<FilterType, "All">;
   status: ActivityStatus;
   title: string;
@@ -108,7 +109,12 @@ type ActivityCard = {
   moreInfoHref?: string | null;
 };
 
-const filterTypeOptions: FilterType[] = ["All", "Challenge", "Event"];
+const filterTypeOptions: FilterType[] = [
+  "All",
+  "Challenge",
+  "Event",
+  "Recurring",
+];
 const filterTimeOptions: FilterTime[] = ["All", "Ongoing", "Past"];
 
 const filterPillClass = (active: boolean) =>
@@ -127,12 +133,14 @@ const challengeStatus = (challenge: Challenge): ActivityStatus => {
 
 const formatDateRange = (start: string, end: string) =>
   `${new Intl.DateTimeFormat("en-US", {
+    year: "numeric",
     month: "short",
     day: "numeric",
     timeZone: "UTC",
   }).format(new Date(`${start}T00:00:00Z`))} to ${new Intl.DateTimeFormat(
     "en-US",
     {
+      year: "numeric",
       month: "short",
       day: "numeric",
       timeZone: "UTC",
@@ -141,6 +149,7 @@ const formatDateRange = (start: string, end: string) =>
 
 const formatDate = (value: string) =>
   new Intl.DateTimeFormat("en-US", {
+    year: "numeric",
     month: "short",
     day: "numeric",
     timeZone: "UTC",
@@ -153,7 +162,7 @@ const sessionStatus = (session: Session): ActivityStatus => {
   return "Open";
 };
 
-type ActivitiesPageProps = {
+export type ActivitiesPageProps = {
   challenges: Challenge[];
   sessions: Session[];
 };
@@ -170,7 +179,7 @@ const ActivitiesPage = ({ challenges, sessions }: ActivitiesPageProps) => {
   const staticCards: ActivityCard[] = activities.map((activity) => ({
     key: activity.title,
     type: activity.type,
-    filterType: activity.type === "Challenge" ? "Challenge" : "Event",
+    filterType: activity.type,
     status: activity.status,
     title: activity.title,
     description: activity.description,
@@ -223,7 +232,9 @@ const ActivitiesPage = ({ challenges, sessions }: ActivitiesPageProps) => {
       external: true,
       ctaLabel:
         status === "Closed"
-          ? "See recap"
+          ? session.replay_url
+            ? "Watch replay"
+            : "Event link"
           : usesInternalRegistration
             ? "Register"
             : "Join",
@@ -269,22 +280,22 @@ const ActivitiesPage = ({ challenges, sessions }: ActivitiesPageProps) => {
         description="Explore current and past Data Fellows learning programs, scholarships, workshops, challenges and community events."
         path="/activities"
       />
-      <div className="space-y-20 md:space-y-24 pt-[85px]">
+      <div className="df-programs pt-[85px]">
         <section
           className="df-lead df-sky"
           aria-labelledby="activities-hero-heading"
         >
           <div className="df-frame">
             <div>
-              <span className="df-label">Programs and events</span>
+              <span className="df-label">Community calendar</span>
               <h1 id="activities-hero-heading">
-                Find your <em>next session.</em>
+                Programs <em>and events.</em>
               </h1>
             </div>
             <div>
               <p>
-                Join a recurring call, learn at your own pace or catch up on a
-                past challenge. Filter by format and timing below.
+                Join a recurring study group, register for a workshop or catch
+                up with a replay. Check each listing for dates and availability.
               </p>
               <a
                 className="df-link"
@@ -299,14 +310,21 @@ const ActivitiesPage = ({ challenges, sessions }: ActivitiesPageProps) => {
           </div>
         </section>
 
-        <section className="px-4 sm:px-6" aria-labelledby="activities-heading">
+        <section
+          className="df-frame mt-10"
+          aria-labelledby="activities-heading"
+        >
           <div className="mx-auto max-w-6xl space-y-10">
             <h2 id="activities-heading" className="sr-only">
               Current activities
             </h2>
 
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-              <div className="flex flex-wrap gap-2">
+              <div
+                className="df-filters"
+                role="group"
+                aria-label="Program type"
+              >
                 {filterTypeOptions.map((option) => (
                   <button
                     key={option}
@@ -315,11 +333,15 @@ const ActivitiesPage = ({ challenges, sessions }: ActivitiesPageProps) => {
                     onClick={() => setFilterType(option)}
                     className={filterPillClass(filterType === option)}
                   >
-                    {option === "All" ? "All types" : `${option}s`}
+                    {option === "All"
+                      ? "All types"
+                      : option === "Recurring"
+                        ? "Recurring"
+                        : `${option}s`}
                   </button>
                 ))}
               </div>
-              <div className="flex flex-wrap gap-2">
+              <div className="df-filters" role="group" aria-label="When">
                 {filterTimeOptions.map((option) => (
                   <button
                     key={option}
@@ -328,7 +350,11 @@ const ActivitiesPage = ({ challenges, sessions }: ActivitiesPageProps) => {
                     onClick={() => setFilterTime(option)}
                     className={filterPillClass(filterTime === option)}
                   >
-                    {option === "All" ? "All time" : option}
+                    {option === "All"
+                      ? "All time"
+                      : option === "Ongoing"
+                        ? "Open & upcoming"
+                        : option}
                   </button>
                 ))}
               </div>
@@ -343,75 +369,104 @@ const ActivitiesPage = ({ challenges, sessions }: ActivitiesPageProps) => {
               </div>
             ) : (
               <div className="df-schedule">
-                {cards.map((card) => (
-                  <article key={card.key} className="df-event">
-                    {card.imageUrl ? (
-                      // eslint-disable-next-line @next/next/no-img-element -- admin-provided URLs from arbitrary hosts (Canva exports, etc.), can't allowlist every domain for next/image
-                      <img
-                        src={card.imageUrl}
-                        alt=""
-                        className="aspect-video w-full object-cover"
-                      />
-                    ) : null}
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="inline-flex items-center border border-border bg-muted/40 px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                        {card.type}
-                      </span>
-                      <span
-                        className={`inline-flex items-center border px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wide ${
-                          statusStyles[card.status]
-                        }`}
-                      >
-                        {card.status}
-                      </span>
-                    </div>
-                    <div className="space-y-2">
-                      <h3 className="font-display text-lg font-semibold text-foreground">
-                        {card.title}
-                      </h3>
-                      <CardDescription text={card.description} />
-                    </div>
-                    <div className="flex items-center gap-2 font-mono text-xs font-medium text-muted-foreground">
-                      <FiCalendar className="h-4 w-4" />
-                      {card.cadence}
-                    </div>
-                    {card.onRegisterClick ? (
-                      <div className="mt-auto flex flex-col items-stretch gap-2">
-                        <button
-                          type="button"
-                          onClick={card.onRegisterClick}
-                          className="inline-flex items-center justify-center gap-2 border border-foreground bg-foreground px-5 py-2.5 text-sm font-semibold text-background transition hover:bg-foreground/90"
+                <p role="status" className="sr-only">
+                  {cards.length} listings
+                </p>
+                {cards.map((card, index) => (
+                  <div key={card.key}>
+                    {(index === 0 ||
+                      (cards[index - 1].status === "Closed") !==
+                        (card.status === "Closed")) && (
+                      <h2 className="df-calendar-title">
+                        {card.status === "Closed"
+                          ? "Past programs"
+                          : "Open and upcoming"}
+                      </h2>
+                    )}
+                    <article className="df-event">
+                      <div className="df-date">
+                        <FiCalendar aria-hidden="true" />
+                        <span>{card.cadence}</span>
+                      </div>{" "}
+                      {card.imageUrl ? (
+                        // eslint-disable-next-line @next/next/no-img-element -- admin-provided URLs from arbitrary hosts (Canva exports, etc.), can't allowlist every domain for next/image
+                        <img
+                          src={card.imageUrl}
+                          alt=""
+                          className="aspect-video w-full object-cover"
+                        />
+                      ) : (
+                        <div className="df-recurring" aria-hidden="true">
+                          {card.title === "Sunday Catchup" ? (
+                            <FiMessageCircle />
+                          ) : card.title === "DataCamp Learning" ? (
+                            <FiBookOpen />
+                          ) : card.title === "Propel Community" ? (
+                            <FiBriefcase />
+                          ) : (
+                            <FiUsers />
+                          )}
+                        </div>
+                      )}
+                      <div className="space-y-2">
+                        {" "}
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="inline-flex items-center border border-border bg-muted/40 px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                            {card.type}
+                          </span>
+                          <span
+                            className={`inline-flex items-center border px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wide ${
+                              statusStyles[card.status]
+                            }`}
+                          >
+                            {card.status}
+                          </span>
+                        </div>
+                        <h3 className="font-display text-lg font-semibold text-foreground">
+                          {card.title}
+                        </h3>
+                        <CardDescription text={card.description} />
+                      </div>
+                      {card.onRegisterClick ? (
+                        <div className="mt-auto flex flex-col items-stretch gap-2">
+                          <button
+                            type="button"
+                            onClick={card.onRegisterClick}
+                            className="inline-flex items-center justify-center gap-2 border border-foreground bg-foreground px-5 py-2.5 text-sm font-semibold text-background transition hover:bg-foreground/90"
+                          >
+                            {card.ctaLabel}
+                          </button>
+                          {card.moreInfoHref ? (
+                            <Link
+                              href={card.moreInfoHref}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center justify-center gap-1 text-xs font-semibold text-muted-foreground hover:text-foreground"
+                            >
+                              More info
+                              <FiArrowUpRight className="h-3.5 w-3.5" />
+                            </Link>
+                          ) : null}
+                        </div>
+                      ) : (
+                        <Link
+                          href={card.href}
+                          target={card.external ? "_blank" : undefined}
+                          rel={
+                            card.external ? "noopener noreferrer" : undefined
+                          }
+                          className={`mt-auto inline-flex items-center justify-center gap-2 border px-5 py-2.5 text-sm font-semibold transition ${
+                            card.status === "Closed"
+                              ? "border-border text-muted-foreground hover:bg-muted"
+                              : "border-foreground bg-foreground text-background hover:bg-foreground/90"
+                          }`}
                         >
                           {card.ctaLabel}
-                        </button>
-                        {card.moreInfoHref ? (
-                          <Link
-                            href={card.moreInfoHref}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center justify-center gap-1 text-xs font-semibold text-muted-foreground hover:text-foreground"
-                          >
-                            More info
-                            <FiArrowUpRight className="h-3.5 w-3.5" />
-                          </Link>
-                        ) : null}
-                      </div>
-                    ) : (
-                      <Link
-                        href={card.href}
-                        target={card.external ? "_blank" : undefined}
-                        rel={card.external ? "noopener noreferrer" : undefined}
-                        className={`mt-auto inline-flex items-center justify-center gap-2 border px-5 py-2.5 text-sm font-semibold transition ${
-                          card.status === "Closed"
-                            ? "border-border text-muted-foreground hover:bg-muted"
-                            : "border-foreground bg-foreground text-background hover:bg-foreground/90"
-                        }`}
-                      >
-                        {card.ctaLabel}
-                        <FiArrowUpRight className="h-4 w-4" />
-                      </Link>
-                    )}
-                  </article>
+                          <FiArrowUpRight className="h-4 w-4" />
+                        </Link>
+                      )}
+                    </article>
+                  </div>
                 ))}
               </div>
             )}
@@ -424,49 +479,6 @@ const ActivitiesPage = ({ challenges, sessions }: ActivitiesPageProps) => {
       />
     </LandingPageLayout>
   );
-};
-
-export const getServerSideProps: GetServerSideProps<
-  ActivitiesPageProps
-> = async ({ req, res }) => {
-  const supabase = createSupabaseServerClient({ req, res });
-  if (!supabase) {
-    return { props: { challenges: [], sessions: [] } };
-  }
-
-  const [
-    { data: challenges, error: challengesError },
-    { data: sessions, error: sessionsError },
-  ] = await Promise.all([
-    supabase
-      .from("challenges")
-      .select(
-        "id, slug, title, subtitle, description, start_date, end_date, daily_commitment, member_target, status, cta_join_label, cta_join_href, partner_name, image_url, created_at, updated_at",
-      )
-      .eq("status", "published")
-      .order("start_date", { ascending: false }),
-    supabase
-      .from("sessions")
-      .select(
-        "id, title, description, session_date, registration_url, registration_mode, replay_url, image_url, status, created_at, updated_at",
-      )
-      .eq("status", "published")
-      .order("session_date", { ascending: false }),
-  ]);
-
-  // A query error here used to fall through to an empty array with no
-  // signal at all -- that's exactly how the Fireside session and Cisco
-  // Challenge silently vanished from this page when a column didn't exist
-  // yet. Logging server-side means a future occurrence shows up in Vercel
-  // logs instead of just looking like "nothing to show".
-  if (challengesError) {
-    console.error("[activities] failed to load challenges:", challengesError);
-  }
-  if (sessionsError) {
-    console.error("[activities] failed to load sessions:", sessionsError);
-  }
-
-  return { props: { challenges: challenges ?? [], sessions: sessions ?? [] } };
 };
 
 export default ActivitiesPage;

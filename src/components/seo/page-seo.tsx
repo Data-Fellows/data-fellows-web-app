@@ -13,7 +13,12 @@ type PageSeoProps = {
 // in the tree -- so this overrides _app.tsx's generic fallback tags as long
 // as it's rendered inside the page, same pattern already proven on
 // /impact-report.
-const PageSeo = ({ title, description, path, image = DEFAULT_OG_IMAGE }: PageSeoProps) => {
+const PageSeo = ({
+  title,
+  description,
+  path,
+  image = DEFAULT_OG_IMAGE,
+}: PageSeoProps) => {
   const url = `${SITE_URL}${path}`;
   const imageUrl = image.startsWith("http") ? image : `${SITE_URL}${image}`;
 
@@ -27,8 +32,14 @@ const PageSeo = ({ title, description, path, image = DEFAULT_OG_IMAGE }: PageSeo
       <meta property="og:type" content="website" />
       <meta property="og:url" content={url} />
       <meta property="og:image" content={imageUrl} />
-      <meta property="og:image:width" content="1200" />
-      <meta property="og:image:height" content="630" />
+      <meta
+        property="og:image:width"
+        content={image === DEFAULT_OG_IMAGE ? "4096" : "1200"}
+      />
+      <meta
+        property="og:image:height"
+        content={image === DEFAULT_OG_IMAGE ? "2731" : "630"}
+      />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />

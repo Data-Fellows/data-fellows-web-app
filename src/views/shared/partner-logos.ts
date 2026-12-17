@@ -11,7 +11,6 @@ export const partnerLogos: PartnerLogo[] = [
     id: 11,
     name: "Communitech",
     logo: "/images/communitech.png",
-    className: "bg-black text-white",
   },
   { id: 9, name: "Data Rango", logo: "/svgs/landing-page/data-rango.png" },
   {
