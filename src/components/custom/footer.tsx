@@ -19,6 +19,10 @@ const quickLinks = [
   { label: "About", href: "/about" },
   { label: "Insights", href: "/resources" },
   { label: "Partners", href: "/partners" },
+  { label: "People", href: "/people" },
+  { label: "Careers", href: "/careers" },
+  { label: "Our approach", href: "/approach" },
+  { label: "Technology", href: "/services" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -73,7 +77,8 @@ export const Footer = () => {
             />
           </Link>
           <p className="text-sm text-muted-foreground">
-            A global community of 1,600+ people across 33+ countries, learning and building in data, AI and software.
+            A global community of 1,600+ people across 33+ countries, learning
+            and building in data, AI and software.
           </p>
           <div className="flex items-center gap-3 text-foreground">
             {socialLinks.map(({ label, href, icon: Icon }) => (
@@ -137,15 +142,12 @@ export const Footer = () => {
               Our wider network
             </h4>
             <p className="mt-4 text-sm text-muted-foreground">
-              Training academies, startup programs, and community allies
-              Data Fellows has been part of.
+              Training academies, startup programs, and community allies Data
+              Fellows has been part of.
             </p>
             <div className="mt-4 grid grid-cols-2 gap-2 text-sm text-muted-foreground">
               {partnerHighlights.map((name) => (
-                <span
-                  key={name}
-                  className="border border-border px-3 py-2"
-                >
+                <span key={name} className="border border-border px-3 py-2">
                   {name}
                 </span>
               ))}

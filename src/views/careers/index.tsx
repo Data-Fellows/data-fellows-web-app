@@ -1,4 +1,3 @@
-import Reveal from "@/components/custom/reveal";
 import PageSeo from "@/components/seo/page-seo";
 import LandingPageLayout from "@/layouts/landing-page";
 import Link from "next/link";
@@ -35,25 +34,34 @@ const CareersPage = () => {
         description="Explore Data Fellows community participation and current activity listings. No open employment roles are listed at this time."
         path="/careers"
       />
-      <div className="space-y-20 pt-28 md:space-y-24 md:pt-32">
-        <section className="px-4 sm:px-6" aria-labelledby="careers-hero-heading">
-          <div className="mx-auto max-w-6xl border border-border bg-muted/40 px-6 py-12 text-center lg:px-12">
-            <span className="font-mono text-xs font-medium uppercase tracking-wide text-muted-foreground">
-              Careers
-            </span>
-            <h1
-              id="careers-hero-heading"
-              className="mx-auto mt-4 max-w-3xl font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl"
-            >
-              Build with us.
-            </h1>
-            <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
-              Data Fellows is a global, community-led technology organization. This page lists employment openings only when they have been confirmed and published.
-            </p>
+      <div className="space-y-20 md:space-y-24 pt-[85px]">
+        <section
+          className="df-lead df-sky"
+          aria-labelledby="careers-hero-heading"
+        >
+          <div className="df-frame">
+            <div>
+              <span className="df-label">Careers</span>
+              <h1 id="careers-hero-heading">
+                Working at <em>Data Fellows.</em>
+              </h1>
+            </div>
+            <div>
+              <p>
+                Read about the way we work and check for openings. You can join
+                community programs independently of any hiring process.
+              </p>
+              <a className="df-link" href="#careers-openings-heading">
+                Current openings <FiArrowUpRight />
+              </a>
+            </div>
           </div>
         </section>
 
-        <section className="px-4 sm:px-6" aria-labelledby="careers-principles-heading">
+        <section
+          className="px-4 sm:px-6"
+          aria-labelledby="careers-principles-heading"
+        >
           <div className="mx-auto max-w-6xl space-y-8">
             <h2
               id="careers-principles-heading"
@@ -62,23 +70,27 @@ const CareersPage = () => {
               How people take part.
             </h2>
             <div className="grid gap-6 md:grid-cols-2">
-              {principles.map((item, index) => (
-                <Reveal key={item.title} delay={(index % 2) * 0.08}>
-                  <div className="border border-border bg-background p-6">
-                    <p className="font-display text-lg font-semibold text-foreground">
-                      {item.title}
-                    </p>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                      {item.description}
-                    </p>
-                  </div>
-                </Reveal>
+              {principles.map((item) => (
+                <div
+                  key={item.title}
+                  className="border border-border bg-background p-6"
+                >
+                  <p className="font-display text-lg font-semibold text-foreground">
+                    {item.title}
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    {item.description}
+                  </p>
+                </div>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="px-4 sm:px-6" aria-labelledby="careers-openings-heading">
+        <section
+          className="px-4 sm:px-6"
+          aria-labelledby="careers-openings-heading"
+        >
           <div className="mx-auto max-w-6xl border border-dashed border-border bg-muted/40 px-6 py-12 text-center lg:px-12">
             <span className="font-mono text-xs font-medium uppercase tracking-wide text-muted-foreground">
               Employment openings
@@ -90,7 +102,9 @@ const CareersPage = () => {
               No open roles posted right now.
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
-              For current community learning and participation opportunities, visit the activities page. Any employment opportunity will be posted here when available.
+              For current community learning and participation opportunities,
+              visit the activities page. Any employment opportunity will be
+              posted here when available.
             </p>
             <Link
               href="/activities"
@@ -102,7 +116,10 @@ const CareersPage = () => {
           </div>
         </section>
 
-        <section className="px-4 sm:px-6" aria-labelledby="careers-community-heading">
+        <section
+          className="px-4 sm:px-6"
+          aria-labelledby="careers-community-heading"
+        >
           <div className="mx-auto flex max-w-6xl flex-col gap-6 border border-brand-blue bg-navy-deep px-6 py-10 text-navy-deep-foreground sm:flex-row sm:items-center sm:justify-between lg:px-12">
             <div className="max-w-xl space-y-2">
               <h2
@@ -112,7 +129,8 @@ const CareersPage = () => {
                 Get involved in the community.
               </h2>
               <p className="text-sm text-navy-deep-foreground/70">
-                Join a global network of people learning, building and growing together through technology.
+                Join a global network of people learning, building and growing
+                together through technology.
               </p>
             </div>
             <Link

@@ -70,7 +70,8 @@ const CardDescription = ({ text }: { text: string }) => {
 const statusStyles: Record<ActivityStatus, string> = {
   Open: "border-foreground text-foreground",
   Ongoing: "border-foreground text-foreground",
-  Upcoming: "border-brand-blue-label text-brand-blue-label bg-brand-blue-label/10",
+  Upcoming:
+    "border-brand-blue-label text-brand-blue-label bg-brand-blue-label/10",
   Closed: "border-border bg-muted text-muted-foreground",
 };
 
@@ -129,11 +130,14 @@ const formatDateRange = (start: string, end: string) =>
     month: "short",
     day: "numeric",
     timeZone: "UTC",
-  }).format(new Date(`${start}T00:00:00Z`))} to ${new Intl.DateTimeFormat("en-US", {
-    month: "short",
-    day: "numeric",
-    timeZone: "UTC",
-  }).format(new Date(`${end}T00:00:00Z`))}`;
+  }).format(new Date(`${start}T00:00:00Z`))} to ${new Intl.DateTimeFormat(
+    "en-US",
+    {
+      month: "short",
+      day: "numeric",
+      timeZone: "UTC",
+    },
+  ).format(new Date(`${end}T00:00:00Z`))}`;
 
 const formatDate = (value: string) =>
   new Intl.DateTimeFormat("en-US", {
@@ -265,34 +269,31 @@ const ActivitiesPage = ({ challenges, sessions }: ActivitiesPageProps) => {
         description="Explore current and past Data Fellows learning programs, scholarships, workshops, challenges and community events."
         path="/activities"
       />
-      <div className="space-y-20 pt-28 md:space-y-24 md:pt-32">
+      <div className="space-y-20 md:space-y-24 pt-[85px]">
         <section
-          className="px-4 sm:px-6"
+          className="df-lead df-sky"
           aria-labelledby="activities-hero-heading"
         >
-          <div className="mx-auto max-w-6xl border border-border bg-muted/40 px-6 py-12 lg:px-12">
-            <div className="space-y-6 text-center">
-              <span className="font-mono text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                Programs and events
-              </span>
-              <h1
-                id="activities-hero-heading"
-                className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl"
-              >
-                Learn, connect and take part.
+          <div className="df-frame">
+            <div>
+              <span className="df-label">Programs and events</span>
+              <h1 id="activities-hero-heading">
+                Find your <em>next session.</em>
               </h1>
-              <p className="mx-auto max-w-2xl text-base leading-relaxed text-muted-foreground">
-                Browse community learning, technical sessions, challenges and events. Each listing shows whether it is open, ongoing or concluded, with its participation details.
+            </div>
+            <div>
+              <p>
+                Join a recurring call, learn at your own pace or catch up on a
+                past challenge. Filter by format and timing below.
               </p>
-              <Link
+              <a
+                className="df-link"
                 href={site.communityUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mx-auto inline-flex items-center gap-2 border border-foreground bg-foreground px-6 py-3 text-sm font-semibold text-background transition hover:bg-foreground/90"
               >
-                <FiUsers className="h-4 w-4" />
-                Join the Community
-              </Link>
+                <FiUsers /> Join the community
+              </a>
               <CommunityPulse />
             </div>
           </div>
@@ -310,6 +311,7 @@ const ActivitiesPage = ({ challenges, sessions }: ActivitiesPageProps) => {
                   <button
                     key={option}
                     type="button"
+                    aria-pressed={filterType === option}
                     onClick={() => setFilterType(option)}
                     className={filterPillClass(filterType === option)}
                   >
@@ -322,6 +324,7 @@ const ActivitiesPage = ({ challenges, sessions }: ActivitiesPageProps) => {
                   <button
                     key={option}
                     type="button"
+                    aria-pressed={filterTime === option}
                     onClick={() => setFilterTime(option)}
                     className={filterPillClass(filterTime === option)}
                   >
@@ -339,81 +342,78 @@ const ActivitiesPage = ({ challenges, sessions }: ActivitiesPageProps) => {
                 </p>
               </div>
             ) : (
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {cards.map((card) => (
-                <article
-                  key={card.key}
-                  className="flex h-full flex-col gap-4 overflow-hidden border border-border bg-background px-6 py-6"
-                >
-                  {card.imageUrl ? (
-                    // eslint-disable-next-line @next/next/no-img-element -- admin-provided URLs from arbitrary hosts (Canva exports, etc.), can't allowlist every domain for next/image
-                    <img
-                      src={card.imageUrl}
-                      alt=""
-                      className="-mx-6 -mt-6 aspect-video w-[calc(100%+3rem)] max-w-none object-cover"
-                    />
-                  ) : null}
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center border border-border bg-muted/40 px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                      {card.type}
-                    </span>
-                    <span
-                      className={`inline-flex items-center border px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wide ${
-                        statusStyles[card.status]
-                      }`}
-                    >
-                      {card.status}
-                    </span>
-                  </div>
-                  <div className="space-y-2">
-                    <h3 className="font-display text-lg font-semibold text-foreground">
-                      {card.title}
-                    </h3>
-                    <CardDescription text={card.description} />
-                  </div>
-                  <div className="flex items-center gap-2 font-mono text-xs font-medium text-muted-foreground">
-                    <FiCalendar className="h-4 w-4" />
-                    {card.cadence}
-                  </div>
-                  {card.onRegisterClick ? (
-                    <div className="mt-auto flex flex-col items-stretch gap-2">
-                      <button
-                        type="button"
-                        onClick={card.onRegisterClick}
-                        className="inline-flex items-center justify-center gap-2 border border-foreground bg-foreground px-5 py-2.5 text-sm font-semibold text-background transition hover:bg-foreground/90"
+              <div className="df-schedule">
+                {cards.map((card) => (
+                  <article key={card.key} className="df-event">
+                    {card.imageUrl ? (
+                      // eslint-disable-next-line @next/next/no-img-element -- admin-provided URLs from arbitrary hosts (Canva exports, etc.), can't allowlist every domain for next/image
+                      <img
+                        src={card.imageUrl}
+                        alt=""
+                        className="aspect-video w-full object-cover"
+                      />
+                    ) : null}
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="inline-flex items-center border border-border bg-muted/40 px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                        {card.type}
+                      </span>
+                      <span
+                        className={`inline-flex items-center border px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wide ${
+                          statusStyles[card.status]
+                        }`}
+                      >
+                        {card.status}
+                      </span>
+                    </div>
+                    <div className="space-y-2">
+                      <h3 className="font-display text-lg font-semibold text-foreground">
+                        {card.title}
+                      </h3>
+                      <CardDescription text={card.description} />
+                    </div>
+                    <div className="flex items-center gap-2 font-mono text-xs font-medium text-muted-foreground">
+                      <FiCalendar className="h-4 w-4" />
+                      {card.cadence}
+                    </div>
+                    {card.onRegisterClick ? (
+                      <div className="mt-auto flex flex-col items-stretch gap-2">
+                        <button
+                          type="button"
+                          onClick={card.onRegisterClick}
+                          className="inline-flex items-center justify-center gap-2 border border-foreground bg-foreground px-5 py-2.5 text-sm font-semibold text-background transition hover:bg-foreground/90"
+                        >
+                          {card.ctaLabel}
+                        </button>
+                        {card.moreInfoHref ? (
+                          <Link
+                            href={card.moreInfoHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center justify-center gap-1 text-xs font-semibold text-muted-foreground hover:text-foreground"
+                          >
+                            More info
+                            <FiArrowUpRight className="h-3.5 w-3.5" />
+                          </Link>
+                        ) : null}
+                      </div>
+                    ) : (
+                      <Link
+                        href={card.href}
+                        target={card.external ? "_blank" : undefined}
+                        rel={card.external ? "noopener noreferrer" : undefined}
+                        className={`mt-auto inline-flex items-center justify-center gap-2 border px-5 py-2.5 text-sm font-semibold transition ${
+                          card.status === "Closed"
+                            ? "border-border text-muted-foreground hover:bg-muted"
+                            : "border-foreground bg-foreground text-background hover:bg-foreground/90"
+                        }`}
                       >
                         {card.ctaLabel}
-                      </button>
-                      {card.moreInfoHref ? (
-                        <Link
-                          href={card.moreInfoHref}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center gap-1 text-xs font-semibold text-muted-foreground hover:text-foreground"
-                        >
-                          More info
-                          <FiArrowUpRight className="h-3.5 w-3.5" />
-                        </Link>
-                      ) : null}
-                    </div>
-                  ) : (
-                    <Link
-                      href={card.href}
-                      target={card.external ? "_blank" : undefined}
-                      rel={card.external ? "noopener noreferrer" : undefined}
-                      className={`mt-auto inline-flex items-center justify-center gap-2 border px-5 py-2.5 text-sm font-semibold transition ${
-                        card.status === "Closed"
-                          ? "border-border text-muted-foreground hover:bg-muted"
-                          : "border-foreground bg-foreground text-background hover:bg-foreground/90"
-                      }`}
-                    >
-                      {card.ctaLabel}
-                      <FiArrowUpRight className="h-4 w-4" />
-                    </Link>
-                  )}
-                </article>
-              ))}
-            </div>
+                        <FiArrowUpRight className="h-4 w-4" />
+                      </Link>
+                    )}
+                  </article>
+                ))}
+              </div>
             )}
           </div>
         </section>
@@ -441,13 +441,15 @@ export const getServerSideProps: GetServerSideProps<
     supabase
       .from("challenges")
       .select(
-        "id, slug, title, subtitle, description, start_date, end_date, daily_commitment, member_target, status, cta_join_label, cta_join_href, partner_name, image_url, created_at, updated_at"
+        "id, slug, title, subtitle, description, start_date, end_date, daily_commitment, member_target, status, cta_join_label, cta_join_href, partner_name, image_url, created_at, updated_at",
       )
       .eq("status", "published")
       .order("start_date", { ascending: false }),
     supabase
       .from("sessions")
-      .select("id, title, description, session_date, registration_url, registration_mode, replay_url, image_url, status, created_at, updated_at")
+      .select(
+        "id, title, description, session_date, registration_url, registration_mode, replay_url, image_url, status, created_at, updated_at",
+      )
       .eq("status", "published")
       .order("session_date", { ascending: false }),
   ]);

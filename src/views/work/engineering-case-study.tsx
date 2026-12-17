@@ -5,7 +5,11 @@ import LandingPageLayout from "@/layouts/landing-page";
 import Link from "next/link";
 import { FiArrowLeft, FiArrowUpRight, FiCheck, FiClock } from "react-icons/fi";
 
-const EngineeringCaseStudyPage = ({ project }: { project: PortfolioProject }) => {
+const EngineeringCaseStudyPage = ({
+  project,
+}: {
+  project: PortfolioProject;
+}) => {
   const related = (project.relatedProjects ?? [])
     .map((slug) => getPortfolioProject(slug))
     .filter((item): item is PortfolioProject => Boolean(item));
@@ -17,24 +21,32 @@ const EngineeringCaseStudyPage = ({ project }: { project: PortfolioProject }) =>
         description={project.summary}
         path={`/work/${project.slug}`}
       />
-      <div className="space-y-16 pt-28 md:space-y-20 md:pt-32">
-        <section className="px-4 sm:px-6" aria-labelledby="case-study-heading">
+      <div className="space-y-12 pt-[85px] md:space-y-16">
+        <section
+          className="df-case px-5 sm:px-6"
+          aria-labelledby="case-study-heading"
+        >
           <div className="mx-auto max-w-4xl space-y-6">
             <Link
               href="/work"
               className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wide text-muted-foreground hover:text-foreground"
             >
               <FiArrowLeft className="h-3.5 w-3.5" />
-              Back to Work
+              All projects
             </Link>
 
             <div className="flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-wide text-muted-foreground">
-              <span className="border border-border px-2 py-1">{project.projectOrigin}</span>
+              <span className="border border-border px-2 py-1">
+                {project.projectOrigin}
+              </span>
               <span className="border border-brand-blue-label px-2 py-1 text-brand-blue-label">
                 {project.projectStatus}
               </span>
               {project.capabilities.map((capability) => (
-                <span key={capability} className="border border-border px-2 py-1">
+                <span
+                  key={capability}
+                  className="border border-border px-2 py-1"
+                >
                   {capability}
                 </span>
               ))}
@@ -46,14 +58,16 @@ const EngineeringCaseStudyPage = ({ project }: { project: PortfolioProject }) =>
             >
               {project.name}
             </h1>
-            <p className="text-lg leading-relaxed text-muted-foreground">{project.headline}</p>
+            <p className="text-lg leading-relaxed text-muted-foreground">
+              {project.headline}
+            </p>
 
             <div className="flex flex-wrap gap-x-8 gap-y-2 border-t border-border pt-4 font-mono text-xs uppercase tracking-wide text-muted-foreground">
               <span>{project.timePeriod}</span>
-              <span>
-                {project.contributors.map((c) => c.name).join(", ")}
-              </span>
-              {project.organization ? <span>{project.organization}</span> : null}
+              <span>{project.contributors.map((c) => c.name).join(", ")}</span>
+              {project.organization ? (
+                <span>{project.organization}</span>
+              ) : null}
             </div>
           </div>
         </section>
@@ -67,19 +81,26 @@ const EngineeringCaseStudyPage = ({ project }: { project: PortfolioProject }) =>
               <h2 id="case-study-problem" className="sr-only">
                 The problem
               </h2>
-              <p className="mt-3 text-base leading-relaxed text-foreground">{project.problem}</p>
+              <p className="mt-3 text-base leading-relaxed text-foreground">
+                {project.problem}
+              </p>
             </div>
 
             <div>
               <p className="font-mono text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                 The approach
               </p>
-              <p className="mt-3 text-base leading-relaxed text-foreground">{project.approach}</p>
+              <p className="mt-3 text-base leading-relaxed text-foreground">
+                {project.approach}
+              </p>
             </div>
           </div>
         </section>
 
-        <section className="px-4 sm:px-6" aria-labelledby="case-study-implementation">
+        <section
+          className="px-4 sm:px-6"
+          aria-labelledby="case-study-implementation"
+        >
           <div className="mx-auto max-w-4xl space-y-8 border border-border bg-muted/40 p-6 lg:p-10">
             <h2
               id="case-study-implementation"
@@ -116,7 +137,10 @@ const EngineeringCaseStudyPage = ({ project }: { project: PortfolioProject }) =>
 
             <div className="flex flex-wrap gap-2 border-t border-border pt-6 font-mono text-xs uppercase tracking-wide text-muted-foreground">
               {project.technologies.map((tech) => (
-                <span key={tech} className="border border-border bg-background px-2 py-1">
+                <span
+                  key={tech}
+                  className="border border-border bg-background px-2 py-1"
+                >
                   {tech}
                 </span>
               ))}
@@ -124,8 +148,12 @@ const EngineeringCaseStudyPage = ({ project }: { project: PortfolioProject }) =>
           </div>
         </section>
 
-        {project.engineeringDecisions && project.engineeringDecisions.length > 0 ? (
-          <section className="px-4 sm:px-6" aria-labelledby="case-study-decisions">
+        {project.engineeringDecisions &&
+        project.engineeringDecisions.length > 0 ? (
+          <section
+            className="px-4 sm:px-6"
+            aria-labelledby="case-study-decisions"
+          >
             <div className="mx-auto max-w-4xl space-y-6">
               <p className="font-mono text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                 Engineering decisions
@@ -135,7 +163,10 @@ const EngineeringCaseStudyPage = ({ project }: { project: PortfolioProject }) =>
               </h2>
               <div className="grid gap-6 sm:grid-cols-2">
                 {project.engineeringDecisions.map((decision) => (
-                  <div key={decision.title} className="border border-border bg-background p-5">
+                  <div
+                    key={decision.title}
+                    className="border border-border bg-background p-5"
+                  >
                     <p className="font-display text-base font-semibold text-foreground">
                       {decision.title}
                     </p>
@@ -157,11 +188,16 @@ const EngineeringCaseStudyPage = ({ project }: { project: PortfolioProject }) =>
             <h2 id="case-study-results" className="sr-only">
               Results and status
             </h2>
-            <p className="text-base leading-relaxed text-foreground">{project.verifiedResults}</p>
+            <p className="text-base leading-relaxed text-foreground">
+              {project.verifiedResults}
+            </p>
           </div>
         </section>
 
-        <section className="px-4 sm:px-6" aria-labelledby="case-study-attribution">
+        <section
+          className="px-4 sm:px-6"
+          aria-labelledby="case-study-attribution"
+        >
           <div className="mx-auto max-w-4xl space-y-6">
             <div>
               <p className="font-mono text-xs font-semibold uppercase tracking-wide text-muted-foreground">
@@ -170,8 +206,11 @@ const EngineeringCaseStudyPage = ({ project }: { project: PortfolioProject }) =>
               <h2 id="case-study-attribution" className="sr-only">
                 Contributors and attribution
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{project.attribution}</p>
-              {project.upstreamProjects && project.upstreamProjects.length > 0 ? (
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                {project.attribution}
+              </p>
+              {project.upstreamProjects &&
+              project.upstreamProjects.length > 0 ? (
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   Built on:{" "}
                   {project.upstreamProjects.map((upstream, index) => (
@@ -209,7 +248,10 @@ const EngineeringCaseStudyPage = ({ project }: { project: PortfolioProject }) =>
         </section>
 
         {related.length > 0 ? (
-          <section className="px-4 sm:px-6" aria-labelledby="case-study-related">
+          <section
+            className="px-4 sm:px-6"
+            aria-labelledby="case-study-related"
+          >
             <div className="mx-auto max-w-4xl space-y-6">
               <h2
                 id="case-study-related"
@@ -227,7 +269,9 @@ const EngineeringCaseStudyPage = ({ project }: { project: PortfolioProject }) =>
                     <p className="font-display text-base font-semibold text-foreground">
                       {item.name}
                     </p>
-                    <p className="mt-1 text-sm text-muted-foreground">{item.headline}</p>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      {item.headline}
+                    </p>
                   </Link>
                 ))}
               </div>
@@ -245,8 +289,8 @@ const EngineeringCaseStudyPage = ({ project }: { project: PortfolioProject }) =>
                 Have a similar operational challenge?
               </h2>
               <p className="text-sm text-muted-foreground">
-                Tell us what&apos;s happening and we&apos;ll tell you honestly whether it&apos;s
-                something we can help with.
+                Tell us what&apos;s happening and we&apos;ll tell you honestly
+                whether it&apos;s something we can help with.
               </p>
             </div>
             <Link

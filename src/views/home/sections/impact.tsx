@@ -14,7 +14,7 @@ const Impact = () => {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl space-y-3">
             <span className="font-mono text-xs font-medium uppercase tracking-wide text-muted-foreground">
-Measured Impact
+              Measured Impact
             </span>
             <h2
               id="impact-heading"
@@ -27,7 +27,7 @@ Measured Impact
             href="/impact"
             className="inline-flex items-center gap-2 border border-foreground px-5 py-2.5 text-sm font-semibold text-foreground transition hover:bg-foreground hover:text-background"
           >
-            Explore the impact dashboard
+            Explore our impact
             <FiArrowRight className="h-4 w-4" />
           </Link>
         </div>

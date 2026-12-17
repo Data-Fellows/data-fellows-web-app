@@ -115,7 +115,7 @@ export const portfolioProjects: PortfolioProject[] = [
     attribution:
       "The original 2024 analysis was a group project credited to Tobi Oladimeji, Sushma Gouri Deivanayagam, Sachin Suresh, Dwij Shyamsunder and Surya Amit Malwade. The 2026 rebuild — the version this case study describes — is Tobi's independent work, built using AI-assisted engineering tooling, on top of the data model and findings from that original project.",
     homepageFeatured: true,
-    relatedProjects: ["inscend-source-agent", "xodocs"],
+    relatedProjects: ["xodocs"],
   },
   {
     id: "inscend-source-agent",

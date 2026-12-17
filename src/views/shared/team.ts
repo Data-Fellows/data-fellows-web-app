@@ -8,7 +8,7 @@ export const foundingTeam = [
     image: "/images/TOBI OLADIMEJI-FOUNDER.jpg",
     linkedin: "https://www.linkedin.com/in/tobioladimeji/",
     affiliations: ["pwc", "cohere"] as const,
-    projects: ["ont-communities", "inscend-source-agent"],
+    projects: ["ont-communities"],
   },
   {
     name: "Oyindamola Victor",

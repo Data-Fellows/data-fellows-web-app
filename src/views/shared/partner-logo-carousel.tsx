@@ -1,121 +1,61 @@
 import Image from "next/image";
-import { useEffect, useRef } from "react";
 import { partnerLogos } from "./partner-logos";
+import { useRef } from "react";
+import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
 
-const duplicatedLogos = [...partnerLogos, ...partnerLogos, ...partnerLogos];
-
-type PartnerLogoCarouselProps = {
-  title?: string;
-  description?: string;
-  className?: string;
-};
-
-export const PartnerLogoCarousel = ({
-  title = "Our wider network",
-  description = "Training academies, startup programs and community allies Data Fellows has been part of.",
-  className = "",
-}: PartnerLogoCarouselProps) => {
-  const logoRowRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    const row = logoRowRef.current;
-    if (!row) return;
-
-    let animationId: number | null = null;
-    let scrollPosition = 0;
-    const scrollSpeed = 0.9;
-
-    const scrollLogos = () => {
-      const segmentWidth = row.scrollWidth / 3 || row.scrollWidth;
-      scrollPosition += scrollSpeed;
-
-      if (segmentWidth > 0 && scrollPosition >= segmentWidth) {
-        scrollPosition = 0;
-      }
-
-      row.style.transform = `translateX(-${scrollPosition}px)`;
-      animationId = requestAnimationFrame(scrollLogos);
-    };
-
-    const start = () => {
-      if (animationId !== null) cancelAnimationFrame(animationId);
-      animationId = requestAnimationFrame(scrollLogos);
-    };
-
-    const pause = () => {
-      if (animationId !== null) {
-        cancelAnimationFrame(animationId);
-        animationId = null;
-      }
-    };
-
-    const resume = () => {
-      if (animationId === null) {
-        start();
-      }
-    };
-
-    start();
-
-    row.addEventListener("mouseenter", pause);
-    row.addEventListener("mouseleave", resume);
-    row.addEventListener("touchstart", pause);
-    row.addEventListener("touchend", resume);
-
-    return () => {
-      pause();
-      row.style.transform = "";
-      row.removeEventListener("mouseenter", pause);
-      row.removeEventListener("mouseleave", resume);
-      row.removeEventListener("touchstart", pause);
-      row.removeEventListener("touchend", resume);
-    };
-  }, []);
-
+type Props = { title?: string; description?: string; className?: string };
+export function PartnerLogoCarousel({ title, description, className }: Props) {
+  const strip = useRef<HTMLUListElement>(null);
   return (
-    <div
-      className={`relative overflow-hidden border border-border bg-muted/40 px-4 py-10 sm:px-8 sm:py-12 ${className}`}
-    >
-      <Image
-        src="/svgs/landing-page/partner-spiral.svg"
-        alt=""
-        fill
-        className="absolute inset-0 object-cover opacity-40"
-        aria-hidden="true"
-      />
-      <div className="relative z-10 space-y-3 text-center">
-        <h3 className="font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-          {title}
-        </h3>
-        <p className="mx-auto max-w-3xl text-sm text-muted-foreground sm:text-base">
-          {description}
-        </p>
-      </div>
-
-      <div className="relative z-10 mt-8 overflow-hidden">
-        <div
-          ref={logoRowRef}
-          className="flex w-max items-center whitespace-nowrap py-2 will-change-transform"
-        >
-          {duplicatedLogos.map((partner, index) => (
-            <div
-              key={`${partner.id}-${index}`}
-              className={`mx-3 flex h-24 w-40 items-center justify-center border border-border bg-white p-4 text-sm shadow-md transition-colors sm:mx-4 sm:h-32 sm:w-52 sm:p-6 md:h-36 md:w-60 ${partner.className ?? ""}`}
-            >
-              <div className="relative h-full w-full">
-                <Image
-                  src={partner.logo}
-                  alt={`${partner.name} logo`}
-                  fill
-                  sizes="(max-width: 1024px) 220px, 260px"
-                  className="object-contain"
-                  loading="eager"
-                />
-              </div>
-            </div>
-          ))}
+    <div className={className}>
+      <div className="flex items-center gap-3 mb-6">
+        <div className="mr-auto">
+          {title && <h2 id="partner-logos-heading">{title}</h2>}
+          {description && (
+            <p className="mt-3 text-muted-foreground max-w-xl">{description}</p>
+          )}
         </div>
+        {[-1, 1].map((dir) => (
+          <button
+            key={dir}
+            aria-label={dir === 1 ? "Next logos" : "Previous logos"}
+            className="p-3 border border-border cursor-pointer hover:border-foreground"
+            onClick={() => {
+              const row = strip.current;
+              if (!row) return;
+              const end = row.scrollWidth - row.clientWidth;
+              row.scrollLeft =
+                dir === 1 && row.scrollLeft >= end - 1
+                  ? 0
+                  : dir === -1 && row.scrollLeft <= 1
+                    ? end
+                    : row.scrollLeft + dir * row.clientWidth;
+            }}
+          >
+            {dir === 1 ? <FiArrowRight /> : <FiArrowLeft />}
+          </button>
+        ))}
       </div>
+      <ul
+        ref={strip}
+        className="flex overflow-x-auto snap-x snap-mandatory border-y border-border bg-white"
+        aria-label="Partner logos"
+      >
+        {partnerLogos.map((p) => (
+          <li
+            key={p.id}
+            className={`w-1/2 sm:w-1/3 lg:w-1/5 shrink-0 snap-start p-6 ${p.className ?? ""}`}
+          >
+            <Image
+              src={p.logo}
+              alt={p.name}
+              width={160}
+              height={80}
+              className="object-contain h-20 w-full"
+            />
+          </li>
+        ))}
+      </ul>
     </div>
   );
-};
+}

@@ -14,15 +14,18 @@ const CaseStudyPage = ({ product }: { product: Product }) => {
         description={product.goal}
         path={`/work/${product.key}`}
       />
-      <div className="space-y-16 pt-28 md:space-y-20 md:pt-32">
-        <section className="px-4 sm:px-6" aria-labelledby="case-study-heading">
+      <div className="space-y-12 pt-[85px] md:space-y-16">
+        <section
+          className="df-case px-5 sm:px-6"
+          aria-labelledby="case-study-heading"
+        >
           <div className="mx-auto max-w-4xl space-y-6">
             <Link
               href="/work"
               className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wide text-muted-foreground hover:text-foreground"
             >
               <FiArrowLeft className="h-3.5 w-3.5" />
-              Back to Work
+              All projects
             </Link>
 
             <div className="flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-wide text-muted-foreground">
@@ -33,7 +36,10 @@ const CaseStudyPage = ({ product }: { product: Product }) => {
                 Status: {product.stage}
               </span>
               {product.capabilities.map((capability) => (
-                <span key={capability} className="border border-border px-2 py-1">
+                <span
+                  key={capability}
+                  className="border border-border px-2 py-1"
+                >
                   {capability}
                 </span>
               ))}
@@ -89,7 +95,10 @@ const CaseStudyPage = ({ product }: { product: Product }) => {
               </p>
               <div className="mt-4 grid gap-6 sm:grid-cols-3">
                 {product.highlights.map((highlight) => (
-                  <div key={highlight.title} className="border border-border bg-muted/40 p-5">
+                  <div
+                    key={highlight.title}
+                    className="border border-border bg-muted/40 p-5"
+                  >
                     <p className="font-display text-base font-semibold text-foreground">
                       {highlight.title}
                     </p>
@@ -104,7 +113,10 @@ const CaseStudyPage = ({ product }: { product: Product }) => {
         </section>
 
         {product.advisors && product.advisors.length > 0 ? (
-          <section className="px-4 sm:px-6" aria-labelledby="case-study-advisors">
+          <section
+            className="px-4 sm:px-6"
+            aria-labelledby="case-study-advisors"
+          >
             <div className="mx-auto max-w-4xl space-y-6">
               <div>
                 <p className="font-mono text-xs font-semibold uppercase tracking-wide text-muted-foreground">
@@ -114,8 +126,8 @@ const CaseStudyPage = ({ product }: { product: Product }) => {
                   Advisors to {product.name}
                 </h2>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  Also Data Fellows advisors today, shown here for the role
-                  they played specifically on {product.name}.
+                  Also Data Fellows advisors today, shown here for the role they
+                  played specifically on {product.name}.
                 </p>
               </div>
               <div className="grid gap-6 sm:grid-cols-2">
