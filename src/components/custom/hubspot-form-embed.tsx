@@ -72,7 +72,7 @@ export const HubSpotFormEmbed = ({
     <div className="space-y-4">
       <div
         ref={containerRef}
-        className="hs-form-embed min-h-[520px] w-full"
+        className="hs-form-embed has-[iframe]:min-h-[520px] w-full"
         aria-live="polite"
       />
       {showFallback ? (

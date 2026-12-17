@@ -14,6 +14,7 @@ const EngineeringCaseStudyPage = ({
     .map((slug) => getPortfolioProject(slug))
     .filter((item): item is PortfolioProject => Boolean(item));
 
+  const archived = project.slug === "inscend-source-agent";
   return (
     <LandingPageLayout>
       <PageSeo
@@ -40,7 +41,7 @@ const EngineeringCaseStudyPage = ({
                 {project.projectOrigin}
               </span>
               <span className="border border-brand-blue-label px-2 py-1 text-brand-blue-label">
-                {project.projectStatus}
+                {archived ? "Past project · MVP" : project.projectStatus}
               </span>
               {project.capabilities.map((capability) => (
                 <span
@@ -58,6 +59,19 @@ const EngineeringCaseStudyPage = ({
             >
               {project.name}
             </h1>
+            {archived && (
+              <aside className="df-archive">
+                <strong>Related prototype</strong>
+                <p>
+                  Independent prototype built in 2026 to support Inscend. The
+                  product concluded in November 2026. The technical details
+                  below describe the prototype at that time.
+                </p>
+                <Link className="underline" href="/work/inscend">
+                  Inscend project history →
+                </Link>
+              </aside>
+            )}
             <p className="text-lg leading-relaxed text-muted-foreground">
               {project.headline}
             </p>
@@ -279,29 +293,33 @@ const EngineeringCaseStudyPage = ({
           </section>
         ) : null}
 
-        <section className="px-4 sm:px-6" aria-labelledby="case-study-cta">
-          <div className="mx-auto flex max-w-4xl flex-col gap-6 border border-foreground bg-background px-6 py-10 sm:flex-row sm:items-center sm:justify-between">
-            <div className="max-w-xl space-y-2">
-              <h2
-                id="case-study-cta"
-                className="font-display text-2xl font-semibold tracking-tight text-foreground"
+        {archived ? (
+          <div className="df-frame" id="case-study-cta"></div>
+        ) : (
+          <section className="px-4 sm:px-6" aria-labelledby="case-study-cta">
+            <div className="mx-auto flex max-w-4xl flex-col gap-6 border border-foreground bg-background px-6 py-10 sm:flex-row sm:items-center sm:justify-between">
+              <div className="max-w-xl space-y-2">
+                <h2
+                  id="case-study-cta"
+                  className="font-display text-2xl font-semibold tracking-tight text-foreground"
+                >
+                  Have a similar operational challenge?
+                </h2>
+                <p className="text-sm text-muted-foreground">
+                  Tell us what&apos;s happening and we&apos;ll tell you honestly
+                  whether it&apos;s something we can help with.
+                </p>
+              </div>
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 border border-foreground bg-foreground px-5 py-2.5 text-sm font-semibold text-background transition hover:bg-foreground/90"
               >
-                Have a similar operational challenge?
-              </h2>
-              <p className="text-sm text-muted-foreground">
-                Tell us what&apos;s happening and we&apos;ll tell you honestly
-                whether it&apos;s something we can help with.
-              </p>
+                Let&apos;s talk
+                <FiArrowUpRight className="h-4 w-4" />
+              </Link>
             </div>
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 border border-foreground bg-foreground px-5 py-2.5 text-sm font-semibold text-background transition hover:bg-foreground/90"
-            >
-              Let&apos;s talk
-              <FiArrowUpRight className="h-4 w-4" />
-            </Link>
-          </div>
-        </section>
+          </section>
+        )}
       </div>
     </LandingPageLayout>
   );

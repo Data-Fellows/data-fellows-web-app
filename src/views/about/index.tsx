@@ -5,33 +5,37 @@ import Link from "next/link";
 import TeamSection from "./sections/team";
 
 const values = [
-  {
-    title: "Community",
-    description:
-      "People with different skills meet, share what they know and support one another.",
-  },
-  {
-    title: "Learning",
-    description:
-      "Scholarships, mentorship, workshops and peer support help members keep learning.",
-  },
-  {
-    title: "Building",
-    description:
-      "Members and contributors work on software, data systems, AI applications, research and products.",
-  },
-  {
-    title: "Collaboration",
-    description:
-      "We connect people and organizations around shared interests, projects and research.",
-  },
-  {
-    title: "Impact",
-    description:
-      "We help more people learn technology, grow their careers and contribute to the field.",
-  },
+  [
+    "Community",
+    "Members organize conversations and help peers get started.",
+    "/community",
+  ],
+  [
+    "Learning",
+    "Training partners helped members access courses and certifications.",
+    "/activities",
+  ],
+  [
+    "Building",
+    "Engineers and researchers share their own projects alongside Data Fellows product experiments.",
+    "/work",
+  ],
+  [
+    "Collaboration",
+    "Training providers, community groups and startup programs play different roles.",
+    "/partners",
+  ],
+  [
+    "Impact",
+    "The four-year report records scholarship awards and what members asked for next.",
+    "/impact",
+  ],
+  [
+    "Studio",
+    "Our commercial team works with clients on scoped software and automation projects.",
+    "/studio",
+  ],
 ];
-
 const AboutUs = () => {
   return (
     <LandingPageLayout>
@@ -41,19 +45,20 @@ const AboutUs = () => {
         path="/about"
       />
       <div className="space-y-20 pt-[85px] md:space-y-24">
-        <section id="about" className="df-feature df-ink">
+        <section id="about" className="df-feature df-sky">
           <div className="df-frame">
             <div>
               <span className="df-label">Our story · August 2022</span>
               <h1 id="about-heading">
-                It started with <em>learning data.</em>
+                How Data Fellows <em>began.</em>
               </h1>
               <p>
-                Data Fellows began as a place to study together. Today, members
-                across 33+ countries share technical skills, mentor peers and
-                build software, data systems and AI projects.
+                Tobi Oladimeji started Data Fellows in August 2022 so people
+                learning data could ask questions and work through problems
+                together. Members went on to lead study groups, organize
+                technical sessions and build projects of their own.
               </p>
-              <Link href="/people" className="df-button">
+              <Link href="#team-heading" className="df-button">
                 Meet the people →
               </Link>
               <Link href="/approach" className="df-link">
@@ -68,15 +73,14 @@ const AboutUs = () => {
                 alt="Three people wearing event badges, from the Data Fellows impact report"
                 priority
               />
-              <figcaption>
-                From the Data Fellows archives · 2026 Impact Report
-              </figcaption>
+              <figcaption>Community members · 2026 Impact Report</figcaption>
             </figure>
           </div>
         </section>
 
-        <section className="px-4" aria-labelledby="values-heading">
-          <div className="mx-auto max-w-6xl border border-border bg-background px-6 py-10">
+        <TeamSection />
+        <section className="df-frame" aria-labelledby="values-heading">
+          <div className="mx-auto max-w-6xl bg-background">
             <div className="space-y-6">
               <h2
                 id="values-heading"
@@ -85,13 +89,18 @@ const AboutUs = () => {
                 How we work together
               </h2>
               <div className="grid gap-x-10 md:grid-cols-2">
-                {values.map(({ title, description }) => (
+                {values.map(([title, description, href]) => (
                   <div
                     key={title}
                     className="border border-border bg-muted/40 px-5 py-5 text-sm text-muted-foreground"
                   >
                     <p className="font-display text-base font-semibold text-foreground">
-                      {title}
+                      <Link
+                        href={href}
+                        className="text-brand-blue-label hover:underline"
+                      >
+                        {title} →
+                      </Link>
                     </p>
                     <p className="mt-2">{description}</p>
                   </div>
@@ -100,8 +109,6 @@ const AboutUs = () => {
             </div>
           </div>
         </section>
-
-        <TeamSection />
       </div>
     </LandingPageLayout>
   );

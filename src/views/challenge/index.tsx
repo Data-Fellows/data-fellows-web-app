@@ -1,9 +1,7 @@
-import { createSupabaseServerClient } from "@/lib/supabase/server";
 import PageSeo from "@/components/seo/page-seo";
 import LandingPageLayout from "@/layouts/landing-page";
 import type { ChallengeWithDays } from "@/types/challenge";
 import { challengeTabs, ChallengeTabId } from "@/constants/challenge-tabs";
-import type { GetServerSideProps } from "next";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { FiUsers } from "react-icons/fi";
@@ -13,7 +11,7 @@ import HomeTab from "./tabs/home-tab";
 import TrackerTab from "./tabs/tracker-tab";
 import WallTab from "./tabs/wall-tab";
 
-type ChallengePageProps = {
+export type ChallengePageProps = {
   challenge: ChallengeWithDays | null;
 };
 
@@ -69,17 +67,23 @@ const ChallengePage = ({ challenge }: ChallengePageProps) => {
         path={`/activities/challenges/${challenge.slug}`}
       />
       <div className="space-y-10 pt-[85px]">
-        <section className="px-4 sm:px-6">
-          <div className="mx-auto max-w-5xl space-y-6 df-sky px-6 py-12 lg:px-12">
-            <div className="space-y-4 text-center">
+        <section className="df-sky">
+          <div className="df-frame space-y-6 py-12">
+            <div className="space-y-4">
               <span className="font-mono text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                Challenge
+                <Link
+                  href="/activities"
+                  className="text-brand-blue-label hover:underline"
+                >
+                  ← Programs
+                </Link>{" "}
+                &nbsp; / &nbsp; Challenge
               </span>
               <h1 className="font-display text-4xl font-bold tracking-tight text-[#102738] sm:text-6xl">
                 {challenge.title}
               </h1>
               {challenge.subtitle ? (
-                <p className="mx-auto max-w-2xl text-base text-muted-foreground">
+                <p className="max-w-2xl text-base text-muted-foreground">
                   {challenge.subtitle}
                 </p>
               ) : null}
@@ -94,11 +98,12 @@ const ChallengePage = ({ challenge }: ChallengePageProps) => {
               </Link>
             </div>
 
-            <div className="mx-auto flex max-w-xl flex-wrap justify-center gap-2">
+            <div className="df-filters border-t border-border pt-6">
               {challengeTabs.map((tab) => (
                 <button
                   key={tab.id}
                   type="button"
+                  aria-pressed={activeTab === tab.id}
                   onClick={() => setTab(tab.id)}
                   className={`border px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wide transition ${
                     activeTab === tab.id
@@ -114,7 +119,7 @@ const ChallengePage = ({ challenge }: ChallengePageProps) => {
         </section>
 
         <section className="px-4 sm:px-6">
-          <div className="mx-auto max-w-5xl">
+          <div className="mx-auto max-w-6xl">
             {activeTab === "home" ? <HomeTab challenge={challenge} /> : null}
             {activeTab === "tracker" ? (
               <TrackerTab challenge={challenge} />
@@ -131,39 +136,6 @@ const ChallengePage = ({ challenge }: ChallengePageProps) => {
       </div>
     </LandingPageLayout>
   );
-};
-
-export const getServerSideProps: GetServerSideProps<
-  ChallengePageProps
-> = async ({ params, req, res }) => {
-  const slug = params?.slug;
-  if (typeof slug !== "string") {
-    return { props: { challenge: null } };
-  }
-
-  const supabase = createSupabaseServerClient({ req, res });
-  if (!supabase) {
-    return { props: { challenge: null } };
-  }
-
-  const { data } = await supabase
-    .from("challenges")
-    .select(
-      "id, slug, title, subtitle, description, start_date, end_date, daily_commitment, member_target, status, cta_join_label, cta_join_href, partner_name, image_url, created_at, updated_at, challenge_days(id, challenge_id, day_number, title, lesson_url, resources_url, summary)",
-    )
-    .eq("slug", slug)
-    .eq("status", "published")
-    .maybeSingle();
-
-  if (!data) {
-    return { props: { challenge: null } };
-  }
-
-  const challenge_days = [...(data.challenge_days ?? [])].sort(
-    (a, b) => a.day_number - b.day_number,
-  );
-
-  return { props: { challenge: { ...data, challenge_days } } };
 };
 
 export default ChallengePage;

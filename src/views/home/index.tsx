@@ -3,16 +3,49 @@ import ImpactReportAnnouncement from "@/components/custom/impact-report-announce
 import PageSeo from "@/components/seo/page-seo";
 import LandingPageLayout from "@/layouts/landing-page";
 import React from "react";
-import Community from "./sections/community";
-import Cta from "./sections/cta";
+import Link from "next/link";
+import { FiArrowRight } from "react-icons/fi";
 
-import Impact from "./sections/impact";
-import Partners from "./sections/partners";
+import Fellows from "./fellows";
 
-import Resources from "./sections/resources";
-import SelectedWork from "./sections/selected-work";
-import StudioSection from "./sections/studio";
-import WhoWeAre from "./sections/who-we-are";
+const destinations = [
+  [
+    "community",
+    "Programs",
+    "Find a workshop, scholarship or challenge.",
+    "/activities",
+  ],
+  [
+    "selected-work",
+    "Projects",
+    "See what contributors built and how it works.",
+    "/work",
+  ],
+  [
+    "impact",
+    "Impact",
+    "Read member stories and the evidence behind our numbers.",
+    "/impact",
+  ],
+  [
+    "who-we-are",
+    "About",
+    "Meet the team and follow the story from 2022.",
+    "/about",
+  ],
+  [
+    "resources",
+    "Insights",
+    "Read published articles by community members.",
+    "/resources",
+  ],
+  [
+    "partners",
+    "Partnerships",
+    "Explore training partners and ways to collaborate.",
+    "/partners",
+  ],
+];
 
 const Home: React.FC = () => {
   return (
@@ -25,14 +58,18 @@ const Home: React.FC = () => {
       <ImpactReportAnnouncement />
       <div className="space-y-16 md:space-y-20">
         <Opening />
-        <Community />
-        <WhoWeAre />
-        <SelectedWork />
-        <StudioSection />
-        <Impact />
-        <Partners />
-        <Resources />
-        <Cta />
+        <Fellows />
+        <section className="df-frame" id="cta-heading">
+          <span className="df-label">Explore Data Fellows</span>
+          <h2 className="mb-8">Where to start</h2>
+          {destinations.map(([id, title, text, href]) => (
+            <Link key={id} id={id} href={href} className="df-row">
+              <strong id={id + "-heading"}>{title}</strong>
+              <span>{text}</span>
+              <FiArrowRight aria-hidden="true" />
+            </Link>
+          ))}
+        </section>
       </div>
     </LandingPageLayout>
   );

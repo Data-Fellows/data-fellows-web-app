@@ -7,7 +7,7 @@ const principles = [
   {
     title: "Start with people",
     description:
-      "Learning and building begin with the people involved: their experience, questions, goals and ways of working.",
+      "Ask people what they want to learn, what they have already tried and how they like to work.",
   },
   {
     title: "Share what we learn",
@@ -59,7 +59,7 @@ const ApproachPage = () => (
         className="px-4 sm:px-6"
         aria-labelledby="approach-principles-heading"
       >
-        <div className="mx-auto max-w-6xl space-y-8">
+        <div className="mx-auto max-w-6xl df-principles">
           <h2
             id="approach-principles-heading"
             className="font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl"
@@ -67,12 +67,12 @@ const ApproachPage = () => (
             What guides us
           </h2>
           <div className="divide-y divide-border border-y border-border">
-            {principles.map((item) => (
-              <article
-                key={item.title}
-                className="grid gap-3 py-6 sm:grid-cols-[minmax(12rem,0.65fr)_1fr] sm:gap-8"
-              >
+            {principles.map((item, index) => (
+              <article key={item.title} className="py-6 space-y-2">
                 <h3 className="font-display text-lg font-semibold text-foreground">
+                  <span className="font-mono text-sm text-brand-blue-label mr-4">
+                    0{index + 1}
+                  </span>
                   {item.title}
                 </h3>
                 <p className="max-w-2xl text-sm leading-6 text-muted-foreground">

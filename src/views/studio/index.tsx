@@ -1,6 +1,6 @@
 import Opening from "@/views/shared/opening";
 import PageSeo from "@/components/seo/page-seo";
-import { site } from "@/constants/site";
+
 import LandingPageLayout from "@/layouts/landing-page";
 import StudioCredibility from "@/views/home/sections/studio-credibility";
 import Link from "next/link";
@@ -52,9 +52,8 @@ const StudioPage = () => (
               Examples of related work
             </h2>
             <p className="text-sm leading-6 text-muted-foreground">
-              From a first conversation to a working system, we bring the right
-              technical skills to each project. Here are examples of related
-              work.
+              These examples show the team’s technical experience. The project
+              pages explain who built each system and in what capacity.
             </p>
           </div>
           <div className="divide-y divide-border border-y border-border">
@@ -82,43 +81,16 @@ const StudioPage = () => (
         </div>
       </section>
 
-      <section
-        className="px-4 sm:px-6"
-        aria-labelledby="studio-community-heading"
-      >
-        <div className="mx-auto flex max-w-6xl flex-col gap-6 border border-brand-blue bg-navy-deep px-6 py-10 text-navy-deep-foreground sm:flex-row sm:items-center sm:justify-between lg:px-12">
-          <div className="max-w-2xl space-y-2">
-            <h2
-              id="studio-community-heading"
-              className="font-display text-2xl font-semibold tracking-tight sm:text-3xl"
-            >
-              Talk to the Studio.
-            </h2>
-            <p className="text-sm leading-6 text-navy-deep-foreground/75">
-              Tell us who needs the software, what they do today and where they
-              get stuck. We can start there.
+      <section className="df-lead df-sky">
+        <div className="df-frame">
+          <h2 id="studio-community-heading">Before work begins</h2>
+          <div>
+            <p>
+              We choose the team for your project and agree on roles,
+              compensation, scope and deliverables before work begins.
             </p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <Link
-              href={site.communityUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center border border-navy-deep-foreground/25 px-5 py-3 text-sm font-semibold text-navy-deep-foreground hover:bg-navy-deep-foreground/10"
-            >
-              Join the Community
-            </Link>
-            <Link
-              className="inline-flex items-center justify-center border border-white px-5 py-3 text-sm font-semibold"
-              href="/contact"
-            >
-              Contact the Studio
-            </Link>
-            <Link
-              href="/book"
-              className="inline-flex items-center justify-center border border-brand-blue bg-brand-blue-fill px-5 py-3 text-sm font-semibold text-brand-blue-foreground hover:bg-brand-blue-fill/90"
-            >
-              Book a Session
+            <Link href="/contact" className="df-link">
+              Contact the Studio <FiArrowUpRight />
             </Link>
           </div>
         </div>

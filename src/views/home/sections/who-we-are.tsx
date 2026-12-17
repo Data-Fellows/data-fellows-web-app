@@ -1,16 +1,13 @@
-import Link from "next/link";
 const quotes = [
   {
     quote:
       "Beyond skills, Data Fellows has given me hope, clarity, and confidence in my data journey. And for that, I'm certain success is only a matter of time.",
     name: "Jeremiah Colman, Data Fellow",
-    image: "/images/community/Blessing.jpeg",
   },
   {
     quote:
       "Family through and through. The connections, insights, and knowledge shared here have shaped the way I approach my career and goals.",
     name: "Hephzibah Otuene, Data Fellow",
-    image: "/images/community/James.jpeg",
   },
 ];
 
@@ -31,14 +28,6 @@ export default function WhoWeAre() {
             </figure>
           ))}
         </div>
-        <Link
-          className="df-link"
-          href="/documents/data-fellows-impact-report-2026.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Read the impact report ↗
-        </Link>
       </div>
     </section>
   );

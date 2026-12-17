@@ -1,9 +1,7 @@
-import Image from "next/image";
 import NewsletterModal from "@/components/custom/newsletter-modal";
 import PageSeo from "@/components/seo/page-seo";
 import { journeySoFarUrl } from "@/constants/resources";
 import { trackEvent } from "@/lib/analytics/track";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
 import LandingPageLayout from "@/layouts/landing-page";
 import {
   EDITORIAL_TRACKS,
@@ -11,13 +9,11 @@ import {
   type Resource,
   type ResourceCategory,
 } from "@/types/resource";
-import type { GetServerSideProps } from "next";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
   FiArrowRight,
   FiBookmark,
-  FiDownload,
   FiExternalLink,
   FiHeadphones,
   FiPenTool,
@@ -60,9 +56,7 @@ const filterLabels: Record<(typeof filters)[number], string> = {
   Lesson: "Lessons",
 };
 
-const FALLBACK_IMAGE = "/images/data-community-hero.jpg";
-
-type ResourcesPageProps = {
+export type ResourcesPageProps = {
   resources: Resource[];
 };
 
@@ -78,25 +72,23 @@ const ResourceCard = ({ item }: { item: Resource }) => {
     .join(" ");
 
   return (
-    <article className="flex h-full flex-col overflow-hidden border border-border bg-background">
-      <div className="relative h-48">
-        {/* eslint-disable-next-line @next/next/no-img-element -- admin-provided URLs (Supabase Storage uploads or arbitrary links), can't allowlist every domain for next/image */}
-        <img
-          src={item.image_url || FALLBACK_IMAGE}
-          alt={item.title}
-          className="absolute inset-0 h-full w-full object-cover object-top"
-        />
-        <span className="absolute left-4 top-4 inline-flex items-center gap-2 border border-border bg-background/90 px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wide text-foreground backdrop-blur">
-          <Icon className="h-3.5 w-3.5" />
+    <article className="df-story">
+      <div className="flex flex-col items-start gap-3">
+        <span className="flex items-center gap-2 font-mono text-xs uppercase text-brand-blue-label">
+          <Icon />
           {item.category}
+          {item.featured ? " · Featured" : ""}
         </span>
-        {item.featured ? (
-          <span className="absolute right-4 top-4 border border-brand-blue bg-brand-blue-fill px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wide text-brand-blue-foreground">
-            Featured
-          </span>
-        ) : null}
+        {item.image_url && (
+          // eslint-disable-next-line @next/next/no-img-element -- published resources may link to remote photos
+          <img
+            src={item.image_url}
+            className="w-24 aspect-square object-cover object-top"
+            alt=""
+          />
+        )}
       </div>
-      <div className="flex flex-1 flex-col gap-3 px-6 py-6">
+      <div className="space-y-2">
         {item.published_date ? (
           <p className="font-mono text-xs text-muted-foreground">
             {formatDate(item.published_date)}
@@ -124,26 +116,27 @@ const ResourceCard = ({ item }: { item: Resource }) => {
             {item.topic ? ` · ${item.topic}` : ""}
           </p>
         ) : null}
-        <Link
-          href={item.href}
-          target={item.href.startsWith("http") ? "_blank" : undefined}
-          rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
-          onClick={() =>
-            trackEvent("insights_article_click", {
-              title: item.title,
-              category: item.category,
-              track: item.editorial_track ?? "untracked",
-            })
-          }
-          className="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-foreground"
-        >
-          Read{" "}
-          {item.is_external_article
-            ? `on ${item.original_publisher || "the original site"}`
-            : "article"}
-          <FiExternalLink className="h-4 w-4" />
-        </Link>
       </div>
+      <Link
+        href={item.href}
+        target={item.href.startsWith("http") ? "_blank" : undefined}
+        rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
+        onClick={() =>
+          trackEvent("insights_article_click", {
+            title: item.title,
+            category: item.category,
+            track: item.editorial_track ?? "untracked",
+          })
+        }
+        className="df-story-link inline-flex items-center gap-2 text-sm font-semibold text-brand-blue-label"
+        aria-label={`Read ${item.title}`}
+      >
+        Read{" "}
+        {item.is_external_article
+          ? `on ${item.original_publisher || "the original site"}`
+          : "article"}
+        <FiExternalLink className="h-4 w-4" />
+      </Link>
     </article>
   );
 };
@@ -153,14 +146,25 @@ const ResourcesPage = ({ resources }: ResourcesPageProps) => {
   const [activeFilter, setActiveFilter] =
     useState<(typeof filters)[number]>("All");
 
+  const [search, setSearch] = useState("");
   const visibleResources = useMemo(
     () =>
-      activeFilter === "All"
-        ? resources
-        : resources.filter((item) => item.category === activeFilter),
-    [resources, activeFilter],
+      resources.filter(
+        (item) =>
+          (activeFilter === "All" || item.category === activeFilter) &&
+          [
+            item.title,
+            item.author_name,
+            item.description,
+            item.topic,
+            item.original_publisher,
+          ]
+            .join(" ")
+            .toLowerCase()
+            .includes(search.trim().toLowerCase()),
+      ),
+    [resources, activeFilter, search],
   );
-
   const trackSections = useMemo(() => {
     const allTracks: (EditorialTrack | typeof UNTRACKED_LABEL)[] = [
       ...EDITORIAL_TRACKS,
@@ -184,132 +188,112 @@ const ResourcesPage = ({ resources }: ResourcesPageProps) => {
         description="Guides, lessons, and story spotlights from the Data Fellows community: practical resources for learning data and AI skills."
         path="/resources"
       />
-      <div className="space-y-20 md:space-y-24 pt-[85px]">
+      <div className="df-insights space-y-16 pt-[85px]">
         <section
-          className="df-lead df-sky"
+          className="df-frame df-journal"
           aria-labelledby="resources-hero-heading"
         >
-          <div className="df-frame">
-            <div>
-              <span className="df-label">Insights</span>
-              <h1 id="resources-hero-heading">
-                Notes from <em>the community.</em>
-              </h1>
-            </div>
-            <div>
-              <p>
-                Read project write-ups, practical guides and stories from people
-                working in data and software.
-              </p>
-              <button
-                className="df-link"
-                type="button"
-                onClick={() => setIsNewsletterOpen(true)}
-              >
-                Subscribe to the newsletter <FiArrowRight />
-              </button>
-            </div>
-          </div>
-        </section>
-
-        <section className="df-frame df-reading">
-          <Link href="/impact-report">
-            <Image
-              width={1200}
-              height={630}
-              src="/images/impact-report-og.jpg"
-              alt="Data Fellows 2026 Impact Report"
-              priority
-            />
-          </Link>
-          <div>
-            <span className="df-label">Featured reading · Community</span>
-            <h2 id="impact-report-heading">The first four years</h2>
-            <p>
-              Follow the growth of Data Fellows through member surveys, learning
-              programs and scholarship awards.
-            </p>
-            <a
-              className="df-link"
-              href="/documents/data-fellows-impact-report-2026.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Read the 2026 report <FiDownload />
+          <span className="df-label">Insights</span>
+          <h1 id="resources-hero-heading">
+            Notes from the <em>community.</em>
+          </h1>
+          <p>
+            Project write-ups, practical guides and stories from people working
+            in data and software.
+          </p>
+          <div className="flex gap-x-6 flex-wrap">
+            <a className="df-link" href="#browse-heading">
+              Writing ↓
+            </a>
+            <a className="df-link" href="#podcast-heading">
+              Audio stories ↓
+            </a>
+            <a className="df-link" href="#newsletter-heading">
+              Newsletter ↓
             </a>
           </div>
         </section>
-
-        {resources.length > 0 && (
-          <section className="px-4 sm:px-6" aria-labelledby="browse-heading">
-            <div className="mx-auto max-w-6xl space-y-8">
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-                <div>
-                  <h2
-                    id="browse-heading"
-                    className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl"
+        <section className="df-frame" aria-labelledby="browse-heading">
+          <div className="mx-auto max-w-6xl space-y-8">
+            <div className="df-reading-tools">
+              <h2 id="browse-heading" className="sr-only">
+                Published writing
+              </h2>{" "}
+              <div
+                className="df-filters"
+                role="group"
+                aria-label="Filter resources by type"
+              >
+                {filters.map((filter) => (
+                  <button
+                    key={filter}
+                    type="button"
+                    onClick={() => setActiveFilter(filter)}
+                    aria-pressed={activeFilter === filter}
+                    className={`border px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wide transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 ${
+                      activeFilter === filter
+                        ? "border-foreground bg-foreground text-background"
+                        : "border-border bg-background text-muted-foreground hover:border-foreground/40"
+                    }`}
                   >
-                    Browse resources
-                  </h2>
-                  <p className="text-sm text-muted-foreground">
-                    Filter by format to find what&apos;s useful right now.
-                  </p>
-                </div>
-                <div
-                  className="flex flex-wrap gap-2"
-                  role="group"
-                  aria-label="Filter resources by type"
-                >
-                  {filters.map((filter) => (
-                    <button
-                      key={filter}
-                      type="button"
-                      onClick={() => setActiveFilter(filter)}
-                      aria-pressed={activeFilter === filter}
-                      className={`border px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wide transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 ${
-                        activeFilter === filter
-                          ? "border-foreground bg-foreground text-background"
-                          : "border-border bg-background text-muted-foreground hover:border-foreground/40"
-                      }`}
-                    >
-                      {filterLabels[filter]}
-                    </button>
-                  ))}
-                </div>
+                    {filterLabels[filter]}
+                  </button>
+                ))}
               </div>
-
-              {trackSections.length > 0 ? (
-                <div className="space-y-12">
-                  {trackSections.map(({ track, items }) => (
-                    <div key={track} className="space-y-4">
-                      <div>
-                        <h3 className="font-display text-xl font-semibold text-foreground">
-                          {track}
-                        </h3>
-                        <p className="text-sm text-muted-foreground">
-                          {TRACK_DESCRIPTIONS[track]}
-                        </p>
-                      </div>
-                      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                        {items.map((item) => (
-                          <ResourceCard key={item.id} item={item} />
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <p className="border border-border bg-muted/40 px-6 py-10 text-center text-sm text-muted-foreground">
-                  {resources.length === 0
-                    ? "No resources yet. Check back soon."
-                    : `No ${filterLabels[activeFilter].toLowerCase()} yet. Check back soon.`}
-                </p>
-              )}
+              <label className="block">
+                <span className="sr-only">Search published writing</span>
+                <input
+                  type="search"
+                  value={search}
+                  onChange={(event) => setSearch(event.target.value)}
+                  placeholder="Search articles, authors and topics"
+                  className="w-full border border-border bg-background px-4 py-4"
+                />
+              </label>
             </div>
-          </section>
-        )}
+            <p role="status" className="sr-only">
+              {visibleResources.length} results
+            </p>
+            {trackSections.length > 0 ? (
+              <div className="space-y-12">
+                {trackSections.map(({ track, items }) => (
+                  <div key={track} className="df-track">
+                    <div>
+                      <h3 className="font-display text-xl font-semibold text-foreground">
+                        {track}
+                      </h3>
+                      <p className="text-sm text-muted-foreground">
+                        {TRACK_DESCRIPTIONS[track]}
+                      </p>
+                    </div>
+                    <div className="divide-y divide-border">
+                      {items.map((item) => (
+                        <ResourceCard key={item.id} item={item} />
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="border border-border bg-muted/40 px-6 py-10 text-center text-sm text-muted-foreground">
+                {resources.length === 0
+                  ? "The article feed is unavailable. See the engineering notes and recorded conversations below."
+                  : "No matching articles. Try another search or format."}
+              </p>
+            )}
+          </div>
+        </section>
         <section className="df-frame">
-          <span className="df-label">Engineering notes</span>
+          <span className="df-label">Further reading</span>
+          <Link
+            id="impact-report-heading"
+            href="/impact-report"
+            className="df-row"
+          >
+            <strong>2026 Impact Report</strong>
+            <span>Member surveys, programs and scholarship awards.</span>
+            <FiArrowRight />
+          </Link>
           <Link className="df-row" href="/work/ont-communities">
             <strong>Mapping Ontario infrastructure projects</strong>
             <span>
@@ -336,10 +320,12 @@ const ResourcesPage = ({ resources }: ResourcesPageProps) => {
                 Keep up with the community.
               </h2>
               <p className="text-sm text-muted-foreground">
-                Get community news and practical notes in your inbox.
+                Get the fortnightly digest of community news, project
+                experiments and practical templates.
               </p>
               <p className="text-xs text-muted-foreground">
-                No spam. Just practical notes you can share with your team.
+                Share the notes with your team or try a template on your next
+                project.
               </p>
             </div>
             <div className="mt-8 w-full lg:mt-0 lg:w-1/2">
@@ -363,11 +349,12 @@ const ResourcesPage = ({ resources }: ResourcesPageProps) => {
                   id="podcast-heading"
                   className="font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl"
                 >
-                  Journey So Far: our monthly audio stories
+                  Journey So Far
                 </h2>
                 <p className="text-sm text-muted-foreground">
-                  Listen to Fellows share what they are building, the setbacks
-                  they faced, and how the community helped them move forward.
+                  In this monthly audio series, Fellows share what they are
+                  building, the setbacks they faced, and how the community
+                  helped them move forward.
                 </p>
               </div>
               <Link
@@ -389,30 +376,6 @@ const ResourcesPage = ({ resources }: ResourcesPageProps) => {
       />
     </LandingPageLayout>
   );
-};
-
-export const getServerSideProps: GetServerSideProps<
-  ResourcesPageProps
-> = async ({ req, res }) => {
-  const supabase = createSupabaseServerClient({ req, res });
-  if (!supabase) {
-    return { props: { resources: [] } };
-  }
-
-  const { data, error } = await supabase
-    .from("resources")
-    .select(
-      "id, title, description, category, href, image_url, published_date, status, author_name, author_people_slug, original_publisher, topic, featured, is_external_article, editorial_track, created_at, updated_at",
-    )
-    .eq("status", "published")
-    .order("published_date", { ascending: false, nullsFirst: false })
-    .order("created_at", { ascending: false });
-
-  if (error) {
-    console.error("[resources] failed to load resources:", error);
-  }
-
-  return { props: { resources: data ?? [] } };
 };
 
 export default ResourcesPage;

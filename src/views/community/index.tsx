@@ -4,32 +4,28 @@ import { site } from "@/constants/site";
 import LandingPageLayout from "@/layouts/landing-page";
 import Image from "next/image";
 import Link from "next/link";
-import { FiAward, FiBookOpen, FiCompass, FiUsers } from "react-icons/fi";
+import { FiUsers } from "react-icons/fi";
 
 const programs = [
   {
-    title: "Learning and scholarships",
+    title: "Open the community link",
     description:
-      "DataCamp learning, scholarship opportunities and other practical ways to grow your skills. Check the current activity listings for availability.",
-    icon: FiBookOpen,
+      "Choose a channel from the community links. Join Discord for conversations with other Fellows.",
   },
   {
-    title: "Mentorship and professional development",
+    title: "Introduce yourself",
     description:
-      "Peer support, career conversations and mentorship activities that have helped members develop professionally.",
-    icon: FiCompass,
+      "Share what you’re learning and one question. Ask about study partners, peer support or mentorship in your field.",
   },
   {
-    title: "Workshops and community conversations",
+    title: "Choose a first activity",
     description:
-      "Technical sessions, Sunday Catchups, fireside conversations and member stories. Current dates appear on the activities page.",
-    icon: FiUsers,
+      "Try a Sunday Catchup, a fireside conversation or a workshop. Check Programs for dates and DataCamp scholarship availability.",
   },
   {
-    title: "Collaborative technology projects",
+    title: "Contribute what you know",
     description:
-      "Explore software, data, AI and research work in the project archive. Each entry identifies its contributors and origin.",
-    icon: FiAward,
+      "Bring a project to discuss, offer feedback on someone’s work or share a lesson from your field.",
   },
 ];
 
@@ -125,14 +121,13 @@ const CommunityPage = () => {
         >
           <div className="df-frame">
             <div>
-              <span className="df-label">Data Fellows community</span>
+              <span className="df-label">Community</span>
               <h1 id="community-hero-heading">
-                Learn with <em>your peers.</em>
+                Join <em>Data Fellows.</em>
               </h1>
               <p>
-                Bring a question to Sunday Catchup, find a study partner or
-                share a project. You can join at any stage of your career in
-                software, data or AI.
+                Join Data Fellows to meet people learning software, data and AI.
+                Beginners and experienced builders are welcome.
               </p>
               <a
                 href={site.communityUrl}
@@ -143,9 +138,6 @@ const CommunityPage = () => {
                 <FiUsers />
                 Join the community
               </a>
-              <Link href="/activities" className="df-link">
-                Browse programs →
-              </Link>
             </div>
             <figure>
               <Image
@@ -161,30 +153,37 @@ const CommunityPage = () => {
         </section>
 
         <section
-          className="px-4 sm:px-6"
+          className="df-frame"
           aria-labelledby="community-programs-heading"
         >
-          <div className="mx-auto max-w-6xl space-y-10">
+          <div className="df-steps">
             <div className="text-left">
               <h2
                 id="community-programs-heading"
                 className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl"
               >
-                Ways to take part.
-              </h2>
-              <p className="mt-3 max-w-2xl text-base text-muted-foreground">
-                Activities change over time. The current listings explain what
-                is open, ongoing or concluded and how to participate.
-              </p>
+                Your first steps
+              </h2>{" "}
+              <div
+                className="flex flex-wrap gap-x-10"
+                id="community-activities-heading"
+              >
+                <Link className="df-link" href="/activities">
+                  Find a program →
+                </Link>
+                <Link className="df-link" href="/work">
+                  Explore member projects →
+                </Link>
+              </div>
             </div>
-            <div className="grid gap-6 md:grid-cols-2">
-              {programs.map(({ title, description, icon: Icon }) => (
+            <div className="divide-y divide-border">
+              {programs.map(({ title, description }, index) => (
                 <div
                   key={title}
-                  className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-2 border-t border-border py-6"
+                  className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-2 py-6 first:pt-0 last:pb-0"
                 >
                   <span className="row-span-2 text-brand-blue-label pt-1">
-                    <Icon className="h-5 w-5" />
+                    <span className="font-mono text-sm">0{index + 1}</span>
                   </span>
                   <h3 className="font-display text-lg font-semibold text-foreground">
                     {title}
@@ -197,33 +196,7 @@ const CommunityPage = () => {
         </section>
 
         <section
-          className="px-4 sm:px-6"
-          aria-labelledby="community-activities-heading"
-        >
-          <div className="mx-auto flex max-w-6xl flex-col gap-6 border border-border bg-navy-deep px-6 py-10 text-navy-deep-foreground sm:flex-row sm:items-center sm:justify-between lg:px-10">
-            <div className="max-w-2xl space-y-2">
-              <h2
-                id="community-activities-heading"
-                className="font-display text-2xl font-semibold tracking-tight sm:text-3xl"
-              >
-                See what is happening now.
-              </h2>
-              <p className="text-sm leading-6 text-navy-deep-foreground/75">
-                Program pages show current status and participation details,
-                including recurring learning and community activities.
-              </p>
-            </div>
-            <Link
-              href="/activities"
-              className="inline-flex items-center justify-center border border-brand-blue bg-brand-blue-fill px-6 py-3 text-sm font-semibold text-brand-blue-foreground transition hover:bg-brand-blue-fill/90"
-            >
-              Explore programs and events
-            </Link>
-          </div>
-        </section>
-
-        <section
-          className="px-4 sm:px-6"
+          className="df-frame pt-12 border-t border-border"
           aria-labelledby="community-leads-heading"
         >
           <div className="mx-auto max-w-6xl space-y-10">
@@ -242,7 +215,10 @@ const CommunityPage = () => {
             </div>
             <div className="space-y-10">
               {communityLeadGroups.map(({ title, description, leads }) => (
-                <div key={title} className="space-y-6">
+                <div
+                  key={title}
+                  className="space-y-6 border-t border-border pt-6"
+                >
                   <div className="space-y-2 text-left">
                     <h3 className="font-display text-xl font-semibold text-foreground">
                       {title}
@@ -251,7 +227,7 @@ const CommunityPage = () => {
                       {description}
                     </p>
                   </div>
-                  <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+                  <div className="grid gap-6 md:grid-cols-3">
                     {leads.map((lead) => (
                       <CommunityLeadCard key={lead.name} {...lead} />
                     ))}

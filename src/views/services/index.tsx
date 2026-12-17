@@ -1,4 +1,3 @@
-import Image from "next/image";
 import PageSeo from "@/components/seo/page-seo";
 import LandingPageLayout from "@/layouts/landing-page";
 import Link from "next/link";
@@ -9,10 +8,7 @@ const areas = [
     title: "Software and product development",
     description:
       "Software, integrations and products built around how people work.",
-    examples: [
-      { name: "HR Platform", href: "/work/hr-platform" },
-      { name: "BizPilot AI", href: "/work/bizpilot" },
-    ],
+    examples: [{ name: "HR Platform", href: "/work/hr-platform" }],
   },
   {
     title: "Automation and systems integration",
@@ -51,32 +47,25 @@ const TechnologyPage = () => (
       path="/services"
     />
     <div className="space-y-20 md:space-y-24 pt-[85px]">
-      <section className="df-feature df-sky">
+      <section className="df-lead df-sky">
         <div className="df-frame">
           <div>
             <span className="df-label">Technology</span>
             <h1 id="technology-heading">
-              From data to <em>working software.</em>
+              Inside the <em>projects.</em>
             </h1>
+          </div>
+          <div>
             <p>
-              Explore the tools, integrations and research behind our projects.
-              For paid work, talk to Data Fellows Studio.
+              Explore the systems behind the projects, from data pipelines and
+              integrations to language research.
             </p>
-            <Link className="df-button" href="/studio">
-              Visit Studio <FiArrowUpRight />
+            <Link className="df-link" href="/work">
+              Browse projects <FiArrowUpRight />
             </Link>
           </div>
-          {/* Illustration from Unsplash, photo-1581291518633-83b4ebd1d83e */}
-          <Image
-            src="/images/studio-wireframes.jpg"
-            alt="Sketching a mobile app on paper"
-            width={1200}
-            height={800}
-            priority
-          />
         </div>
       </section>
-
       <section
         className="px-4 sm:px-6"
         aria-labelledby="technology-areas-heading"
@@ -87,7 +76,7 @@ const TechnologyPage = () => (
               id="technology-areas-heading"
               className="font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl"
             >
-              Areas of work
+              Browse by discipline
             </h2>
             <p className="text-sm leading-relaxed text-muted-foreground">
               Some projects are complete, some are ongoing and some are
@@ -109,7 +98,7 @@ const TechnologyPage = () => (
                     {area.description}
                   </p>
                 </div>
-                <ul className="space-y-2">
+                <ul className="space-y-2 md:border-l md:pl-8 border-border">
                   {area.examples.map((example) => (
                     <li key={example.href}>
                       <Link
@@ -144,14 +133,14 @@ const TechnologyPage = () => (
               Project history
             </h2>
             <p className="text-sm leading-6 text-muted-foreground">
-              Project pages show who did the work and what happened. BizPilot AI
-              was a past product exploration.
+              BizPilot AI and Inscend were past Data Fellows projects. See the
+              original screens and the work behind each one.
             </p>
             <Link
-              href="/work"
+              href="/work#past-projects"
               className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
             >
-              Browse all projects
+              Browse past projects
               <FiArrowUpRight aria-hidden="true" className="h-4 w-4" />
             </Link>
           </div>

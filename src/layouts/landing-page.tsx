@@ -1,3 +1,4 @@
+import PublicLogo from "@/components/custom/public-logo";
 import { Footer } from "@/components";
 import { site } from "@/constants/site";
 import { trackEvent } from "@/lib/analytics/track";
@@ -29,8 +30,16 @@ function Navbar() {
   };
   const close = () => drawer.current?.close();
 
+  const current = (path: string) =>
+    pathname === path ||
+    (path !== "/" && pathname.startsWith(path + "/")) ||
+    (path === "/impact" && pathname === "/impact-report") ||
+    (path === "/about" &&
+      ["/people", "/approach", "/careers"].includes(pathname)) ||
+    (path === "/studio" && ["/book", "/services"].includes(pathname));
+
   const getNavLinkClass = (path: string) => {
-    const isActive = pathname === path;
+    const isActive = current(path);
     return [
       "text-sm font-medium transition-colors duration-200 ease-in-out",
       isActive
@@ -41,31 +50,23 @@ function Navbar() {
 
   return (
     <>
-      {/* `backdrop-blur-sm` on this header creates a CSS containing block for
-        `position: fixed` descendants (filter/backdrop-filter do this, same
-        as transform), which would collapse the mobile drawer's `h-full`
-        down to the header's own height instead of the viewport's -- so the
-        backdrop overlay and drawer below render as siblings of <header>,
-        not inside it. */}
-      <header className="fixed top-0 left-0 right-0 z-50 border-b border-border bg-background/95 backdrop-blur-sm">
-        <nav className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-5 sm:px-6">
+      <header className="df-header fixed inset-x-0 top-0 z-50 border-b">
+        <nav className="mx-auto flex w-full max-w-6xl items-center justify-between h-[84px] px-5 sm:px-6">
           <div className="flex items-center gap-10">
-            <Link
-              href="/"
-              aria-label="Go to home"
-              className="flex items-center"
-            >
-              <span className="font-display text-lg font-bold tracking-tight text-foreground">
-                Data Fellows
-              </span>
-            </Link>
+            <PublicLogo />
 
             <div className="hidden xl:flex items-center gap-6">
               {navLinks.map(({ href, label }) => (
                 <Link
                   key={href}
                   href={href}
-                  aria-current={pathname === href ? "page" : undefined}
+                  aria-current={
+                    current(href)
+                      ? pathname === href
+                        ? "page"
+                        : "location"
+                      : undefined
+                  }
                   onClick={() =>
                     trackEvent("nav_click", { label, destination: href })
                   }
@@ -77,7 +78,7 @@ function Navbar() {
             </div>
           </div>
 
-          <div className="hidden xl:flex items-center gap-3">
+          <div className="hidden xl:flex items-center gap-6 pr-14">
             <Link
               href={site.communityUrl}
               target="_blank"
@@ -88,9 +89,9 @@ function Navbar() {
                   location: "header",
                 })
               }
-              className="flex items-center gap-2 border border-brand-blue-fill bg-brand-blue-fill px-4 py-2.5 text-sm font-semibold text-brand-blue-foreground transition hover:bg-brand-blue-fill/90"
+              className="py-3 text-sm font-semibold text-brand-blue hover:underline underline-offset-4"
             >
-              Join the Community
+              Join the community
             </Link>
             <Link
               href="/book"
@@ -100,9 +101,9 @@ function Navbar() {
                   location: "header",
                 })
               }
-              className="flex items-center gap-2 border border-border px-4 py-2.5 text-sm font-semibold text-foreground transition hover:border-foreground/50"
+              className="flex items-center gap-2 border border-border px-4 py-2.5 text-sm font-semibold text-foreground transition hover:border-white"
             >
-              Book a Session
+              Book a session
             </Link>
           </div>
 
@@ -133,10 +134,12 @@ function Navbar() {
           if (event.clientX < event.currentTarget.getBoundingClientRect().left)
             close();
         }}
-        className="ml-auto mr-0 mt-0 h-dvh max-h-none w-80 overflow-y-auto bg-navy-deep text-white backdrop:bg-black/40"
+        className="ml-auto mr-0 mt-0 h-dvh max-h-none max-w-none w-full sm:w-80 overflow-y-auto bg-navy-deep text-white backdrop:bg-black/40"
       >
-        <div className="flex justify-end p-6">
+        <div className="flex h-[84px] items-center justify-between px-5 sm:px-6">
+          <PublicLogo onClick={close} />
           <button
+            className="p-2"
             onClick={close}
             aria-label="Close menu"
             aria-expanded={isOpen}
@@ -151,13 +154,19 @@ function Navbar() {
               <Link
                 key={href}
                 href={href}
-                aria-current={pathname === href ? "page" : undefined}
+                aria-current={
+                  current(href)
+                    ? pathname === href
+                      ? "page"
+                      : "location"
+                    : undefined
+                }
                 onClick={() => {
                   trackEvent("nav_click", { label, destination: href });
                   close();
                 }}
                 className={`px-2 py-3.5 text-left text-lg font-medium ${
-                  pathname === href
+                  current(href)
                     ? "bg-brand-blue-fill text-brand-blue-foreground"
                     : "text-white"
                 }`}
@@ -179,7 +188,7 @@ function Navbar() {
               }}
               className="flex w-full items-center justify-center border border-white/40 px-4 py-3.5 font-mono text-xs font-semibold uppercase tracking-wide text-white"
             >
-              Book a Session
+              Book a session
             </Link>
             <Link
               href={site.communityUrl}
@@ -194,7 +203,7 @@ function Navbar() {
               }}
               className="flex w-full items-center justify-center bg-brand-blue-fill px-4 py-3.5 font-mono text-xs font-semibold uppercase tracking-wide text-brand-blue-foreground"
             >
-              Join the Community
+              Join the community
             </Link>
           </div>
         </div>

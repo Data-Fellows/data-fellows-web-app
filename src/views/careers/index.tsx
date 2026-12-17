@@ -48,12 +48,15 @@ const CareersPage = () => {
             </div>
             <div>
               <p>
-                Read about the way we work and check for openings. You can join
-                community programs independently of any hiring process.
+                <strong id="careers-openings-heading">
+                  There are no open roles right now.
+                </strong>{" "}
+                We’ll post new roles here. You can join community programs
+                independently of any hiring process.
               </p>
-              <a className="df-link" href="#careers-openings-heading">
-                Current openings <FiArrowUpRight />
-              </a>
+              <Link className="df-link" href="/activities">
+                See current activities <FiArrowUpRight />
+              </Link>
             </div>
           </div>
         </section>
@@ -71,10 +74,7 @@ const CareersPage = () => {
             </h2>
             <div className="grid gap-6 md:grid-cols-2">
               {principles.map((item) => (
-                <div
-                  key={item.title}
-                  className="border border-border bg-background p-6"
-                >
+                <div key={item.title} className="border-t border-border py-6">
                   <p className="font-display text-lg font-semibold text-foreground">
                     {item.title}
                   </p>
@@ -84,35 +84,6 @@ const CareersPage = () => {
                 </div>
               ))}
             </div>
-          </div>
-        </section>
-
-        <section
-          className="px-4 sm:px-6"
-          aria-labelledby="careers-openings-heading"
-        >
-          <div className="mx-auto max-w-6xl border border-dashed border-border bg-muted/40 px-6 py-12 text-center lg:px-12">
-            <span className="font-mono text-xs font-medium uppercase tracking-wide text-muted-foreground">
-              Employment openings
-            </span>
-            <h2
-              id="careers-openings-heading"
-              className="mx-auto mt-4 max-w-2xl font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl"
-            >
-              No open roles posted right now.
-            </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
-              For current community learning and participation opportunities,
-              visit the activities page. Any employment opportunity will be
-              posted here when available.
-            </p>
-            <Link
-              href="/activities"
-              className="mx-auto mt-6 inline-flex items-center gap-2 border border-foreground bg-foreground px-6 py-3 text-sm font-semibold text-background transition hover:bg-foreground/90"
-            >
-              See current activities
-              <FiArrowUpRight className="h-4 w-4" />
-            </Link>
           </div>
         </section>
 

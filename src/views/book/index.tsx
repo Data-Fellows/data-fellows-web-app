@@ -23,7 +23,7 @@ const BookPage = () => {
             </div>
             <div>
               <p>
-                Choose a time to discuss a first version, a workflow or a
+                Meet with us to discuss a first version, a workflow or a
                 possible collaboration. Bring a question or an example of how
                 things work today.
               </p>
@@ -36,9 +36,20 @@ const BookPage = () => {
           aria-labelledby="book-calendar-heading"
         >
           <div className="mx-auto max-w-4xl">
-            <h2 id="book-calendar-heading" className="sr-only">
-              Pick a time
+            <h2 id="book-calendar-heading" className="mb-6">
+              Choose a time
             </h2>
+            <p className="mb-5 text-muted-foreground">
+              Prefer a separate window?{" "}
+              <a
+                href={hubspot.meetingsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-brand-blue-label font-semibold underline"
+              >
+                Open the booking calendar
+              </a>
+            </p>
             <HubSpotMeetingsEmbed meetingUrl={hubspot.meetingsUrl} />
             <p className="text-xs leading-5 text-muted-foreground">
               HubSpot provides this scheduler. Booking details are shared with

@@ -3,8 +3,14 @@ import { impactStats, site } from "@/constants/site";
 import Image from "next/image";
 import Link from "next/link";
 
-import { useState } from "react";
-import { FiArrowRight, FiArrowUpRight, FiArrowLeft } from "react-icons/fi";
+import { useRef, useState } from "react";
+import {
+  FiArrowRight,
+  FiArrowUpRight,
+  FiArrowLeft,
+  FiMaximize2,
+  FiX,
+} from "react-icons/fi";
 import s from "./opening.module.css";
 
 const project = products.find(({ key }) => key === "bizpilot")!;
@@ -27,42 +33,96 @@ const steps = [
   ],
 ];
 
-export function Artifact() {
+function Artifact() {
   const [index, setIndex] = useState(0);
   const slide = project.slides[index];
+  const viewer = useRef<HTMLDialogElement>(null);
+  const move = (step: number) =>
+    setIndex((i) => (i + step + project.slides.length) % project.slides.length);
+  const controls = (
+    <div className={s.controls}>
+      <button
+        type="button"
+        aria-label="Previous project screen"
+        onClick={() => move(-1)}
+      >
+        <FiArrowLeft />
+      </button>
+      <button
+        type="button"
+        aria-label="Next project screen"
+        onClick={() => move(1)}
+      >
+        <FiArrowRight />
+      </button>
+    </div>
+  );
   return (
     <figure className={s.art}>
-      <div className={s.board}>
+      <button
+        className={s.board}
+        type="button"
+        aria-label="Enlarge project screen"
+        aria-haspopup="dialog"
+        onClick={() => viewer.current?.showModal()}
+      >
         <Image
           priority
+          unoptimized
           src={slide.image}
           alt={slide.caption}
           width={1015}
           height={804}
         />
-      </div>
-      <figcaption>
-        <span aria-live="polite">
-          0{index + 1} / 02 &nbsp; {slide.title}
+        <span>
+          <FiMaximize2 />
         </span>
-        {[-1, 1].map((direction) => (
-          <button
-            key={direction}
-            type="button"
-            aria-label={
-              direction < 0 ? "Previous project screen" : "Next project screen"
-            }
-            onClick={() =>
-              setIndex(
-                (index + direction + project.slides.length) %
-                  project.slides.length,
-              )
-            }
-          >
-            {direction < 0 ? <FiArrowLeft /> : <FiArrowRight />}
-          </button>
-        ))}
+      </button>
+      <figcaption>
+        <div aria-live="polite">
+          <span>
+            0{index + 1} / 0{project.slides.length}
+          </span>{" "}
+          {slide.title}
+        </div>
+        {controls}
       </figcaption>
+      <dialog
+        className={s.viewer}
+        ref={viewer}
+        aria-label="BizPilot AI project screens"
+        onKeyDown={(e) => {
+          if (e.key === "ArrowLeft") move(-1);
+          if (e.key === "ArrowRight") move(1);
+        }}
+        onClick={(e) => {
+          if (e.target === viewer.current) viewer.current.close();
+        }}
+      >
+        <div>
+          <div className={s.bar}>
+            <strong>{project.name}</strong>
+            <button
+              type="button"
+              aria-label="Close project screen"
+              onClick={() => viewer.current?.close()}
+            >
+              <FiX />
+            </button>
+          </div>
+          <Image
+            unoptimized
+            src={slide.image}
+            alt={slide.caption}
+            width={1015}
+            height={804}
+          />
+          <div className={s.bar}>
+            <p aria-live="polite">{slide.title}</p>
+            {controls}
+          </div>
+        </div>
+      </dialog>
     </figure>
   );
 }
@@ -85,14 +145,6 @@ function Photos() {
         height={613}
         alt="Two community members wearing conference badges"
       />
-      <svg viewBox="0 0 80 80" aria-hidden="true">
-        <path
-          d="M16 46L22 8M33 54L59 20M44 69L77 57"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="7"
-        />
-      </svg>
     </figure>
   );
 }
@@ -115,17 +167,17 @@ function Proof() {
 
 function ProjectText() {
   return (
-    <div>
-      <div className={s.label}>Past product exploration</div>
-      <h2>{project.name}</h2>
+    <div className={s.project}>
+      <h2>
+        <Link href={`/work/${project.key}`}>
+          {project.name} <FiArrowUpRight />
+        </Link>
+      </h2>
+      <span>Past project</span>
       <p>
-        We built two dashboards to help data professionals find project work.
-        Fellows could show their skills and track applications. Businesses could
-        post a problem and review applicants.
+        We built two dashboards so businesses could post data problems and
+        Fellows could find projects and track applications.
       </p>
-      <Link className={s.more} href={`/work/${project.key}`}>
-        Explore the project <FiArrowRight />
-      </Link>
     </div>
   );
 }
@@ -134,20 +186,27 @@ function StudioIntro() {
   return (
     <div>
       <div className={s.label}>Data Fellows Studio · Paid client work</div>
-      <h1>What do you need to build?</h1>
-      <p>We build software for founder-led B2B companies and consultancies.</p>
-      <div className={s.offers}>
+      <h1 id="studio-hero-heading">
+        Software for <em>your team.</em>
+      </h1>
+      <p>
+        We help founders and consulting teams turn a product idea into working
+        software or automate a task that takes up their week.
+      </p>
+      <div id="studio-offers-heading" className={s.offers}>
         <Link href="/book">
           <strong>
             Build a first version <FiArrowRight />
           </strong>
-          Book a session to scope a product or internal tool.
+          Book a session to scope the first working version of your product or
+          internal tool.
         </Link>
         <Link href="/contact">
           <strong>
             Fix a manual workflow <FiArrowRight />
           </strong>
-          Tell us where your team repeats work across tools.
+          Tell us where you copy data or check spreadsheets by hand. We can
+          connect tools and automate repeated steps.
         </Link>
       </div>
     </div>
@@ -177,47 +236,61 @@ function Process() {
 export default function Opening({ studio = false }) {
   return (
     <div data-opening className={`${s.root} ${s.ink}`}>
-      <section className={s.hero} id={studio ? "studio-intro" : "hero"}>
+      <section
+        className={studio ? s.hero : `${s.hero} ${s.home}`}
+        id={studio ? "studio-intro" : "hero"}
+      >
         <div className={`${s.wrap} ${s.split}`}>
           {studio ? (
             <StudioIntro />
           ) : (
             <div>
-              <div className={s.label}>Data Fellows · Global community</div>
-              <h1>
+              <div className={s.label}>Data Fellows community</div>
+              <h1 id="hero-heading">
                 Learn by
                 <br />
                 building <em>together.</em>
               </h1>
               <p>
-                Join a community of people learning and building across
-                software, data and AI. Meet peers, share what you know and work
-                on projects together.
+                Learn software development, data and AI with peers. Join a
+                workshop, find a study group or build a project together.
               </p>
-              <a
-                className={s.join}
-                href={site.communityUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Join the community <FiArrowUpRight />
-              </a>
-              <div className={s.hire}>
-                Have a paid project?{" "}
-                <Link href="/studio">
-                  Hire Data Fellows Studio <FiArrowRight />
+              <div className={s.paths} id="home-studio-heading">
+                <a
+                  className={s.join}
+                  href={site.communityUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Join the community <FiArrowUpRight />
+                </a>
+                <Link className={s.hire} href="/studio">
+                  Hire our Studio <FiArrowRight />
                 </Link>
               </div>
             </div>
           )}
           <div>
-            <Artifact />
             {studio ? (
-              <Link href="/work/bizpilot" className={s.more}>
-                BizPilot AI · Past product exploration <FiArrowUpRight />
-              </Link>
+              <figure>
+                {/* Licensed illustration from Unsplash, photo-1581291518633-83b4ebd1d83e */}
+                <Image
+                  src="/images/studio-wireframes.jpg"
+                  width={1200}
+                  height={800}
+                  priority
+                  alt="Sketching a sequence of app screens on paper"
+                />
+                <figcaption className="mt-5 text-base leading-relaxed text-[#d3e2ee]">
+                  A sketch, a spreadsheet or a description of one task is enough
+                  for a first conversation.
+                </figcaption>
+              </figure>
             ) : (
-              <ProjectText />
+              <>
+                <Artifact />
+                <ProjectText />
+              </>
             )}
             {studio && (
               <div className={s.login}>
@@ -241,13 +314,13 @@ export default function Opening({ studio = false }) {
             <Photos />
             <div>
               <div className={s.label}>Community</div>
-              <h2>Find your people.</h2>
+              <h2 id="pillars-heading">Find your people.</h2>
               <p>
-                Meet other builders at workshops, learn from mentors and share
-                your own projects.
+                Bring a question to Sunday Catchup, find a study partner or show
+                the community something you’ve built.
               </p>
               <Link className={s.more} href="/community">
-                Meet the community <FiArrowRight />
+                How to join <FiArrowRight />
               </Link>
               <Proof />
             </div>

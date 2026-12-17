@@ -35,7 +35,7 @@ const ContactPage = () => {
         description="Contact Data Fellows about the community, learning activities, technology projects, media or collaboration."
         path="/contact"
       />
-      <div className="space-y-20 md:space-y-24 pt-[85px]">
+      <div className="space-y-12 pt-[85px]">
         <section
           className="df-lead df-ink"
           aria-labelledby="contact-hero-heading"
@@ -44,7 +44,7 @@ const ContactPage = () => {
             <div>
               <span className="df-label">Contact</span>
               <h1 id="contact-hero-heading">
-                Tell us <em>what’s next.</em>
+                Get in <em>touch.</em>
               </h1>
             </div>
             <div>
@@ -59,7 +59,7 @@ const ContactPage = () => {
 
         <section className="px-4" aria-labelledby="contact-details-heading">
           <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-12 lg:items-start lg:gap-16">
-            <div className="space-y-6 border border-border bg-background px-6 py-8 lg:col-span-5">
+            <div className="space-y-6 lg:col-span-5">
               <h2
                 id="contact-details-heading"
                 className="font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl"
@@ -78,7 +78,7 @@ const ContactPage = () => {
                       href={href}
                       target={external ? "_blank" : undefined}
                       rel={external ? "noopener noreferrer" : undefined}
-                      className="flex items-center gap-4 border border-border bg-muted/40 px-5 py-4 text-sm text-muted-foreground transition hover:border-foreground/40"
+                      className="flex items-center gap-4 border-t border-border py-4 text-sm text-muted-foreground transition hover:border-foreground/40"
                     >
                       <span className="flex h-10 w-10 items-center justify-center border border-foreground/20 text-foreground">
                         <Icon className="h-5 w-5" />
@@ -93,21 +93,14 @@ const ContactPage = () => {
                   ),
                 )}
               </div>
-              <div className="space-y-3 border-t border-border pt-6">
-                <p className="font-mono text-xs font-semibold uppercase tracking-wide text-foreground">
-                  Helpful context to include
-                </p>
-                <p className="text-sm leading-6 text-muted-foreground">
-                  Let us know whether you are asking about joining, a learning
-                  activity, a project, media or a possible partnership. We will
-                  route your message through the existing contact process.
-                </p>
-              </div>
+              <Link href="/book" className="df-link">
+                Book a Studio session →
+              </Link>
             </div>
 
-            <div className="space-y-5 border border-border bg-background px-6 py-8 lg:col-span-7">
+            <div className="space-y-5 lg:pl-10 lg:border-l border-border lg:col-span-7">
               {/* Keep the existing HubSpot form embed and its routing intact. */}
-              <h2 className="sr-only">Send a message to Data Fellows</h2>
+              <h2>Send a message</h2>
               <HubSpotFormEmbed
                 portalId={hubspot.portalId}
                 formId={hubspot.contactFormId}
