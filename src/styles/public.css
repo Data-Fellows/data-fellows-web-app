@@ -1,5 +1,5 @@
 /* Scoped to the public layout. The project opening and project index share
-   the same ink, paper and accent colors in both theme settings. */
+   the same ink, paper and accent colors. */
 .public-site {
   --navy-deep: #102738;
   --navy-deep-foreground: #fff;
@@ -329,28 +329,6 @@
   }
 }
 
-/* Align the existing theme control with the public navigation only. */
-.public-site ~ button[aria-label="Toggle theme"] {
-  top: 20px;
-  bottom: auto;
-  right: max(24px, (100vw - 1104px) / 2 - 8px);
-  background: transparent;
-  color: #d3e2ee;
-  padding: 12px;
-  box-shadow: none;
-}
-.public-site ~ button[aria-label="Toggle theme"]:hover {
-  background: #24465e;
-}
-.public-site ~ button[aria-label="Toggle theme"] svg {
-  width: 18px;
-  height: 18px;
-}
-@media (max-width: 1279px) {
-  .public-site ~ button[aria-label="Toggle theme"] {
-    right: 72px;
-  }
-}
 .df-archive {
   padding: 22px;
   border-left: 4px solid #76ceff;

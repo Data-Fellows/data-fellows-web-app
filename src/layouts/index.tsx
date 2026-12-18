@@ -37,14 +37,16 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
       </div>
     );
   }
+  const isAdmin =
+    router.pathname === "/admin" || router.pathname.startsWith("/admin/");
   return (
-    <div data-theme={theme.mode}>
+    <div data-theme={isAdmin ? theme.mode : "light"}>
       {/* Not a <main> here -- each page's own layout (e.g. LandingPageLayout)
           already renders the real <main> landmark; wrapping it in a second
           one produced invalid nested <main><main>...</main></main> markup
           that confuses screen-reader landmark navigation. */}
       {children}
-      <ThemeToggleButton />
+      {isAdmin && <ThemeToggleButton />}
     </div>
   );
 };

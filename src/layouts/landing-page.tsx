@@ -78,7 +78,7 @@ function Navbar() {
             </div>
           </div>
 
-          <div className="hidden xl:flex items-center gap-6 pr-14">
+          <div className="hidden xl:flex items-center gap-6">
             <Link
               href={site.communityUrl}
               target="_blank"
